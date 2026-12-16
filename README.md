@@ -366,8 +366,7 @@ The archive is about 1.7 MB.
 
 1. Open **Settings → Capabilities** and make sure code execution and file creation are on. The skill runs Python to build figures.
 2. In the **Skills** section, upload `paper-figures.skill`. Your plan or organisation must allow custom skills.
-3. **Remove or turn off `paper-figures-share` and `paper-method-figure`** if you installed them before. Otherwise more than one skill may respond to "draw the method figure".
-4. Start a new conversation and ask for a figure. The skill is chosen automatically from its description. You can also say "use the paper-figures skill".
+3. Start a new conversation and ask for a figure. The skill is chosen automatically from its description. You can also say "use the paper-figures skill".
 
 ### Claude Code
 
