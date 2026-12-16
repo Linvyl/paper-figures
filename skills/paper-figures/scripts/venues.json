@@ -1,0 +1,42 @@
+{
+  "_about": "Figure specifications per venue, read by lint_figure.py (--venue), build.py (--venue) and research_figures.apply_venue(). Sizes are in pt at final print size, widths in inches. Every value has its source; check the target journal's own guide, which wins over this file.",
+  "nature": {
+    "label": "Nature portfolio (Nature, Nature Medicine, Nature Biomedical Engineering, Nature Communications, npj ...)",
+    "widths_in": {"column": 3.504, "double": 7.205},
+    "widths_mm": {"column": 89, "double": 183},
+    "fonts": ["Arial", "Helvetica"],
+    "min_pt": 5, "max_pt": 7, "target_pt": 6.5,
+    "panel_tag": {"style": "a", "bold": true, "pt": 8},
+    "avoid": ["coloured text (use a key instead)", "background gridlines", "drop shadows", "superfluous icons and decorative elements"],
+    "notes": "Text 5-7 pt at final size; panel labels 8 pt bold upright lower case. A 1.5-column width is not given in the current guide.",
+    "sources": ["https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/",
+                "https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/"],
+    "checked": "2026-12-17"
+  },
+  "ieee": {
+    "label": "IEEE journals and transactions",
+    "widths_in": {"column": 3.5, "double": 7.16},
+    "widths_mm": {"column": 88.9, "double": 182},
+    "max_size_in": [7.16, 8.8],
+    "fonts": ["Helvetica", "Times New Roman", "Arial", "Cambria", "Symbol"],
+    "min_pt": 9, "max_pt": 10, "target_pt": 9,
+    "panel_tag": {"style": "(a)", "bold": false, "pt": null, "note": "IEEE sets no rule for panel labels; (a), (b) is common practice. Ask the user."},
+    "raster_dpi": {"colour_or_gray": 300, "line_art": 600},
+    "avoid": ["meaning carried by colour alone (use colour and shape)"],
+    "notes": "Type should appear approximately 9-10 pt at full size. Check that the figure reads correctly from a greyscale printout.",
+    "sources": ["https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/",
+                "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/file-formatting/",
+                "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/resolution-and-size/"],
+    "checked": "2026-12-17"
+  },
+  "generic": {
+    "label": "No venue chosen yet: legibility defaults",
+    "widths_in": {"column": 3.5, "double": 7.0},
+    "fonts": ["Arial", "Helvetica"],
+    "min_pt": 6, "max_pt": null, "target_pt": 7,
+    "panel_tag": {"style": "a", "bold": true, "pt": null},
+    "notes": "Used until the user names a venue. Text below about 6 pt is not readable in print.",
+    "sources": [],
+    "checked": "2026-12-17"
+  }
+}

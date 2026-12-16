@@ -1,0 +1,12 @@
+# build output
+dist/
+out/
+**/build_*/
+__pycache__/
+*.pyc
+.DS_Store
+# local working folders that are never published
+backups/
+figure_library/
+figure_library_charts/
+figs_*/

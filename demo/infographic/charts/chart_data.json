@@ -1,0 +1,111 @@
+{
+ "a_by_year": {
+  "2022": {
+   "Nature": 93,
+   "IEEE": 0
+  },
+  "2023": {
+   "Nature": 118,
+   "IEEE": 31
+  },
+  "2024": {
+   "Nature": 152,
+   "IEEE": 75
+  },
+  "2025": {
+   "Nature": 93,
+   "IEEE": 264
+  },
+  "2026": {
+   "Nature": 814,
+   "IEEE": 133
+  }
+ },
+ "b_by_tier": {
+  "nature-flagship": {
+   "reviewed": 610,
+   "kept": 95
+  },
+  "nature-portfolio": {
+   "reviewed": 337,
+   "kept": 53
+  },
+  "sci-rep": {
+   "reviewed": 323,
+   "kept": 37
+  },
+  "ieee-transactions": {
+   "reviewed": 97,
+   "kept": 22
+  },
+  "ieee-other": {
+   "reviewed": 406,
+   "kept": 21
+  }
+ },
+ "c_colour": {
+  "tint.sections": {
+   "reviewed": 34,
+   "kept": 11
+  },
+  "limited.trio": {
+   "reviewed": 98,
+   "kept": 28
+  },
+  "neutral.accent": {
+   "reviewed": 154,
+   "kept": 38
+  },
+  "multi.muted": {
+   "reviewed": 114,
+   "kept": 26
+  },
+  "limited.duo": {
+   "reviewed": 280,
+   "kept": 44
+  },
+  "neutral.grayscale": {
+   "reviewed": 115,
+   "kept": 4
+  },
+  "multi.bold": {
+   "reviewed": 324,
+   "kept": 6
+  },
+  "multi.rainbow": {
+   "reviewed": 136,
+   "kept": 0
+  }
+ },
+ "overall_keep_pct": 12.9,
+ "d_chart_features": {
+  "dens.balanced": {
+   "kept_pct": 67.1,
+   "dropped_pct": 18.0
+  },
+  "axes.despined": {
+   "kept_pct": 46.1,
+   "dropped_pct": 21.2
+  },
+  "annot.direct_labels": {
+   "kept_pct": 31.6,
+   "dropped_pct": 4.1
+  },
+  "enc.sequential_shade": {
+   "kept_pct": 23.7,
+   "dropped_pct": 2.8
+  },
+  "axes.boxed": {
+   "kept_pct": 21.1,
+   "dropped_pct": 51.9
+  },
+  "dens.packed": {
+   "kept_pct": 15.8,
+   "dropped_pct": 46.6
+  }
+ },
+ "d_chart_collection": {
+  "charts": 542,
+  "kept": 76
+ }
+}

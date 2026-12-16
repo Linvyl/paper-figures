@@ -1,0 +1,73 @@
+name: check and release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python packages, LibreOffice and Poppler
+        run: |
+          pip install -r skills/paper-figures/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-impress poppler-utils fonts-liberation
+
+      - name: Validate and pack the skill
+        run: python tools/package_skill.py dist
+
+      - name: Venue data parses
+        run: python -c "import json; json.load(open('skills/paper-figures/scripts/venues.json'))"
+
+      - name: Chart self-test
+        working-directory: skills/paper-figures/scripts
+        run: python chart_self_test.py
+
+      - name: Style library lookup
+        working-directory: skills/paper-figures/scripts
+        run: python style_library.py cards > /dev/null
+
+      # The examples are starting points with one fixed text size, so they are linted without a venue
+      # (overflow, overlaps, arrows); the demos are tuned to Nature and must lint clean at its limits.
+      - name: Build every diagram example and require a clean lint
+        run: |
+          cd skills/paper-figures/scripts
+          for ex in example_*.py; do
+            o="$RUNNER_TEMP/out/${ex%.py}"
+            python build.py "$ex" "$o" --width-in 7.2
+            grep -q " 0 finding(s)" "$o/figure_lint.txt" || { cat "$o/figure_lint.txt"; exit 1; }
+          done
+
+      - name: Build the demos at Nature's limits
+        run: |
+          S=$GITHUB_WORKSPACE/skills/paper-figures/scripts
+          cd demo/infographic
+          python charts.py "$RUNNER_TEMP/demo/charts"
+          python $S/build.py infographic.py "$RUNNER_TEMP/demo/infographic" --width-in 7.2 --venue nature
+          cd ..
+          python $S/build.py make_skill_story.py "$RUNNER_TEMP/demo/story" --width-in 7.2 --venue nature
+          # the infographic must be clean; the older story figure carries an advisory density note
+          grep -q " 0 finding(s)" "$RUNNER_TEMP/demo/infographic/figure_lint.txt" || { cat "$RUNNER_TEMP/demo/infographic/figure_lint.txt"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-figures.skill
+          path: dist/paper-figures.skill
+
+      - name: Publish a release with the .skill file (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/paper-figures.skill --title "$GITHUB_REF_NAME" --generate-notes

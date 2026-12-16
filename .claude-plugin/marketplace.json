@@ -1,0 +1,12 @@
+{
+  "name": "paper-figures-marketplace",
+  "description": "The paper-figures skill: publication-quality figures for research papers.",
+  "owner": { "name": "Linvyl" },
+  "plugins": [
+    {
+      "name": "paper-figures",
+      "source": "./",
+      "description": "Publication-quality figures for research papers, following Nature and IEEE rules."
+    }
+  ]
+}

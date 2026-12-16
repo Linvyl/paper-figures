@@ -1,0 +1,19 @@
+{
+  "kind": "infographic of how the skill was made",
+  "venue": "nature",
+  "width_in": "7.2",
+  "content_source": "paper+code (figure_library*/labels.csv, REPORT.md, SKILL_ROADMAP.md, skill code)",
+  "images": "schematic",
+  "language": "English",
+  "likes": "vivid, charts and visualisations inside one figure",
+  "references": "none: options offered",
+  "avoid": "none stated",
+  "criteria": "1 English; 2 infographic of the skill's own making; 3 vivid and beautiful; 4 statistical charts inside the one figure; 5 Nature rules",
+  "theme": "palette B: navy 1F3A5F / steel 3E6A8A / coral E07A5F / sand F2CC8F / sage 81B29A / slate 5F6B73",
+  "layout": "1: chevron spine with a chart under each stage",
+  "panel_tags": "a",
+  "font": "Arial",
+  "grayscale": "yes",
+  "density": "balanced",
+  "block_style": "rounded cards, thin outline"
+}

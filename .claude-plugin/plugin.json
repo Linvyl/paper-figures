@@ -1,0 +1,10 @@
+{
+  "name": "paper-figures",
+  "version": "1.0.0",
+  "description": "Publication-quality figures for research papers: method diagrams, teasers, motivation and qualitative figures, and data charts, following Nature and IEEE rules. Asks for your taste first; editable .pptx and .drawio output.",
+  "author": { "name": "Linvyl" },
+  "homepage": "https://github.com/Linvyl/paper-figures",
+  "repository": "https://github.com/Linvyl/paper-figures",
+  "license": "MIT",
+  "keywords": ["figures", "paper", "diagram", "chart", "nature", "ieee", "matplotlib", "pptx", "drawio"]
+}
