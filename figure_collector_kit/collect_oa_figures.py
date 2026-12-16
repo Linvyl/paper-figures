@@ -24,7 +24,7 @@ Rules it follows
 Status: the search call and its response fields were checked against the live service on 16 Dec 2026. The full-text
 and image downloads could not be run where this was written, so the two image routes below are best knowledge:
 the script tries one, then the other, and reports how many figures each route delivered. Use --dry-run first."""
-import argparse, csv, io, json, re, sys, time, urllib.parse, urllib.request, zipfile
+import argparse, csv, io, json, re, time, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path

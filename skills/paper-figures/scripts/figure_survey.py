@@ -30,7 +30,7 @@ def main():
         try:
             with Image.open(p) as im: w, h = im.size
             bg, rows = dominant_colours(p, 10)
-        except Exception as e:
+        except Exception:
             skipped += 1; continue
         v = [int(bg[i:i + 2], 16) for i in (0, 2, 4)]; _, bl, bs = colorsys.rgb_to_hls(*(x / 255 for x in v))
         col = [c for c in rows if c["s"] > 0.20 and 0.14 < c["l"] < 0.86]

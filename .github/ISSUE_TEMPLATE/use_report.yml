@@ -1,0 +1,21 @@
+name: Use report
+description: You used the skill on a real figure; tell us what worked and what did not
+labels: [feedback]
+body:
+  - type: dropdown
+    id: case
+    attributes:
+      label: Use case (README section 3)
+      options: [Method figure, Redraw or restyle, Figure 1 teaser, Motivation, Qualitative, Result charts, Clinical charts, Participant flow, Clinical pipeline, Video or time series, Infographic, Minimal fix, Figure check, Consistent family, Other venue or poster]
+    validations: {required: true}
+  - type: input
+    id: venue
+    attributes: {label: Venue and width}
+  - type: textarea
+    id: good
+    attributes: {label: What worked}
+  - type: textarea
+    id: bad
+    attributes: {label: What did not, description: "Wrong labels, bad layout, too many questions, missing feature..."}
+  - type: markdown
+    attributes: {value: "Please do not attach unpublished figures or patient images. A description is enough."}

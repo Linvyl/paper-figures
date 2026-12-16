@@ -16,12 +16,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## ggsci
 
-The colour values of the `med-nature`, `med-nejm`, `med-lancet` and `med-jama` themes are those of the journal-inspired palettes in the ggsci R package (https://github.com/nanxstats/ggsci). Only the colour values are used; no code of ggsci is included.
+The colour values of the `med-nature`, `med-nejm`, `med-lancet` and `med-jama` themes are those of the journal-inspired palettes in the ggsci R package by Nan Xiao (https://github.com/nanxstats/ggsci), which is distributed under the GNU GPL (version 3 or later). Only the hexadecimal colour values are used; no code, documentation or other material of ggsci is included. The theme names describe the journal whose figures inspired each palette; the themes are not made, endorsed or approved by those journals or their publishers.
 
 ## ColorBrewer
 
-The categorical colours of `clin-teal-violet` are from the ColorBrewer Set2 palette (https://colorbrewer2.org), by Cynthia Brewer and Mark Harrower.
+The categorical colours of `clin-teal-violet` are from the ColorBrewer Set2 palette (https://colorbrewer2.org), by Cynthia Brewer and Mark Harrower, distributed under the Apache License 2.0.
+
+This product includes color specifications and designs developed by Cynthia Brewer (http://colorbrewer.org/).
+
+## Published papers read for figure patterns
+
+`references/clinical-ai-figure-patterns.md` and the `clin-green-cream`, `clin-teal-violet` and `clin-amber-navy` themes describe what the figures of ten published papers have in common (EVLF-FM, SAIS, Halsted, SurgFormer and others named in that file): layout ideas in our own words, font sizes and fill colours measured from the PDFs. No figure, drawing or text of those papers is reproduced, and no figure is redrawn from them. The skill is told to take style from a reference, never content.
 
 ## Style library (assets/library)
 
 `kept_figures.csv` and `stats.json` hold labels and counts that describe 1,773 figures from open-access articles published under the Creative Commons Attribution licence (CC BY) in Nature-family and IEEE journals, found through Europe PMC and taken from the PMC open-access dataset. Each row names the article, journal, year and link, so every figure it describes is attributed. No figure image is included in this skill; the labels, lessons and colour values are this skill's own observations. When a figure is shown to a user, `style_library.py show` prints the credit line to go with it.
+
+## Trademarks
+
+Nature, Nature Medicine, Nature Biomedical Engineering, Scientific Reports and npj are trademarks of Springer Nature. IEEE is a trademark of the Institute of Electrical and Electronics Engineers. NEJM, The Lancet and JAMA are trademarks of their owners. Claude is a trademark of Anthropic. These names are used only to say which venue's published rules or figures a setting refers to. This project is not affiliated with, endorsed or sponsored by any of them.

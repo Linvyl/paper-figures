@@ -15,7 +15,7 @@ def seg(x, y, w, h, fill, name="segment"): return box(x, y, w, h, fill=fill, lin
 W, H = 900, 430
 T(14, 8, 30, "<b>a</b>", size=17, align="l", h=22); T(44, 10, 300, "Video of a procedure", align="l")
 box(40, 32, 820, 78, fill=th.soft_fill, line=th.block_line, lw=th.lw_block, name="video strip frame")
-for i, x in enumerate([52, 172, 292, 628, 748]):
+for x in [52, 172, 292, 628, 748]:
     box(x, 42, 100, 58, "Frame", fill="FFFFFF", line=th.muted, lw=1, size=12, color=th.muted, name="frame placeholder")
 T(410, 58, 200, "...", size=20)
 model = box(380, 140, 140, 46, "Model " + m("f"), fill=th.fills[0], line=th.block_line, lw=th.lw_block, r=th.radius, size=15, color=themes.text_on(th.fills[0], th))

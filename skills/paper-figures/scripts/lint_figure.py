@@ -11,7 +11,7 @@ Checks
   6. anything outside the canvas
 Text widths are measured in each label's own font family (Arial/Helvetica or Times) when the font file is found, otherwise estimated, so treat "wider than its box" within a few percent as a prompt to look, not as proof.
 The script never fails the build; it prints findings and writes them to a file. Looking at the render is still required."""
-import argparse, glob, html, json, re, sys
+import argparse, glob, html, json, re
 from pathlib import Path
 from lxml import etree
 

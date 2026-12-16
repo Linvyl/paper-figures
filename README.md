@@ -1,5 +1,7 @@
 # paper-figures
 
+[![check and release](https://github.com/Linvyl/paper-figures/actions/workflows/ci.yml/badge.svg)](https://github.com/Linvyl/paper-figures/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Linvyl/paper-figures)](https://github.com/Linvyl/paper-figures/releases/latest) [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 A Claude skill for making the figures of a research paper: method diagrams, the Figure 1 teaser, motivation figures, qualitative comparisons and data charts. It asks about your taste before it draws, follows the Nature and IEEE figure rules, keeps every symbol consistent with your paper, reviews its own work before showing it to you, and gives you files you can edit yourself.
 
 Its style advice comes from a library of 1,773 published medical-AI figures from Nature-family and IEEE journals. Each figure was reviewed and labelled; 228 were kept as worth learning from.
@@ -674,7 +676,7 @@ Say that the paper is clinical, and name the journal and the reporting guideline
 
 ---
 
-## 16. Credits
+## 16. Credits, licences and disclaimer
 
 - Diagram-discipline rules are adapted from the diagram-design skill by Cathryn Lavery (MIT licence): https://github.com/cathrynlavery/diagram-design
 - Medical journal palettes use colour values from the ggsci R package: https://github.com/nanxstats/ggsci
@@ -682,6 +684,28 @@ Say that the paper is clinical, and name the journal and the reporting guideline
 - The style library describes CC BY figures from open-access articles. Every article is named and linked in `assets/library/kept_figures.csv`, and no image is included in the skill.
 
 Full notices are in `THIRD_PARTY.md` inside the skill.
+
+**Licences**
+
+- The code, the skill's text and the review labels in `data/` are MIT (`LICENSE`).
+- This repository contains **no figure from any paper**. The 1,773 figures were looked at, not copied. The labels describe them in our own words and name each article with its link.
+- Figures you download with `figure_collector_kit/` stay under their own licence, mostly CC BY. Credit them as the licence asks, and check the caption: a CC BY article can contain an image that is "reproduced from" a source under a different licence.
+
+**Trademarks**
+
+- Nature, Scientific Reports and npj are trademarks of Springer Nature.
+- IEEE is a trademark of the Institute of Electrical and Electronics Engineers.
+- NEJM, The Lancet and JAMA are trademarks of their owners.
+- Claude is a trademark of Anthropic.
+
+They are named only to say whose published rules or figures a setting refers to. This project is not affiliated with, endorsed or sponsored by any of them. Theme names such as `med-nejm` mean "palette inspired by", not "approved by".
+
+**Disclaimer**
+
+- The skill is provided as is, without warranty (`LICENSE`).
+- Venue rules were copied from the official guides on the date stated and can change. Check your own journal's current guide before submission.
+- You are responsible for the content and accuracy of your figures, and for the right to publish every image in them, including consent and de-identification for patient images.
+- Nothing here is legal or medical advice.
 
 ---
 

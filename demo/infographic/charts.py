@@ -49,7 +49,7 @@ tiers = [("nature-flagship", "Nature flagship", NAT, NAT_L), ("nature-portfolio"
 rv = collections.Counter(r["tier"] for r in R); kp = collections.Counter(r["tier"] for r in R if kept(r))
 DATA["b_by_tier"] = {t: {"reviewed": rv[t], "kept": kp[t]} for t, *_ in tiers}
 fig, ax = plt.subplots(figsize=(W_IN, H_IN)); fig.subplots_adjust(left=0.36, right=0.88, bottom=0.14, top=0.97)
-for y, (t, lab, dk, lt) in enumerate(tiers[::-1]):
+for y, (t, _lab, dk, lt) in enumerate(tiers[::-1]):
     ax.barh(y, rv[t], color=lt, height=0.62); ax.barh(y, kp[t], color=dk, height=0.62)
     ax.text(rv[t] + 12, y, f"{100 * kp[t] / rv[t]:.0f}%", va="center", fontsize=6.5, weight="bold" if t == "ieee-transactions" else "normal")
 ax.set_yticks(range(len(tiers))); ax.set_yticklabels([t[1] for t in tiers[::-1]]); ax.set_xlabel("Figures (dark = kept)")

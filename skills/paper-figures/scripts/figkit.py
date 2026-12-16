@@ -1,9 +1,8 @@
 """figkit: one scene description, two native exports (.pptx and .drawio). Units are points."""
-import re, sys, html
-from pathlib import Path
+import re, html
 from lxml import etree
 from pptx import Presentation
-from pptx.util import Pt, Emu
+from pptx.util import Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
@@ -96,7 +95,7 @@ def to_pptx(path, figs):
         if dash: s.line._get_or_add_ln().append(etree.Element(qn("a:prstDash"), val="dash"))
     def put(c, n, x, y, w, h):
         return c.add_shape(n, Pt(x), Pt(y), Pt(w), Pt(h))
-    for num, name, font, W, H, scene in figs:
+    for num, name, _font, W, H, scene in figs:
         sl = prs.slides.add_slide(prs.slide_layouts[6]); sh = {}
         ox, oy = (SW - W) / 2, (SH - H) / 2 + (12 if LABEL else 0)
         scene = (label_scene(num, name) if LABEL else []) + [shift(k, ox, oy) for k in scene]

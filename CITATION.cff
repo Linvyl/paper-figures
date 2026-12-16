@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this skill or its figure-library labels in your work, please cite it as below."
+title: "paper-figures: a Claude skill for publication-quality research figures"
+type: software
+authors:
+  - alias: Linvyl
+repository-code: "https://github.com/Linvyl/paper-figures"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-17
+keywords: [scientific figures, diagrams, charts, Claude skill, Nature, IEEE, medical AI]

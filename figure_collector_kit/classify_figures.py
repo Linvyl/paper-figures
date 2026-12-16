@@ -10,7 +10,7 @@ Writes figure_library/index.csv: one row per unique figure (same article + label
   tier           nature-flagship / nature-portfolio / sci-rep / ieee-transactions / ieee-other
   measured colour: background, number of distinct colours, saturation, dominant hue family, palette hexes
 These labels are a first guess for the visual review, which confirms or corrects them."""
-import argparse, colorsys, csv, re, shutil, sys
+import argparse, csv, re, shutil
 from pathlib import Path
 from palette_from_image import dominant_colours
 

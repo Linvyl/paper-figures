@@ -1,0 +1,15 @@
+name: New venue
+description: Ask for a journal or conference to be added to venues.json
+labels: [venue]
+body:
+  - type: input
+    id: name
+    attributes: {label: Venue}
+    validations: {required: true}
+  - type: input
+    id: guide
+    attributes: {label: Link to the official artwork guide}
+    validations: {required: true}
+  - type: textarea
+    id: specs
+    attributes: {label: "Widths, fonts, text sizes, panel labels, other rules (as the guide states them)"}

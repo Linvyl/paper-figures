@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 import textwrap
 from pathlib import Path
-from typing import Mapping, Sequence
+from typing import Sequence
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt

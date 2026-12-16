@@ -65,7 +65,7 @@ def main():
     kept = [r for r in rows if r["keep"]]; n, k = len(rows), len(kept)
 
     # report
-    L = [f"# Figure library: medical AI, Nature-family and IEEE (open access)", "",
+    L = ["# Figure library: medical AI, Nature-family and IEEE (open access)", "",
          f"{n} figures reviewed by eye, {k} kept ({k / n * 100:.0f}%). Labels follow review/TAXONOMY.md.", "",
          "## Keep rate by journal tier", "", "| Tier | Reviewed | Kept | Keep rate | Mean quality |", "| --- | --- | --- | --- | --- |"]
     for t in ["nature-flagship", "nature-portfolio", "ieee-transactions", "ieee-other", "sci-rep"]:

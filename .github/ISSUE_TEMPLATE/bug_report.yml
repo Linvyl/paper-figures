@@ -1,0 +1,15 @@
+name: Bug report
+description: A build fails, the lint is wrong, or a file comes out broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "The command or request, and what you got instead"}
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes: {label: Output, description: "The error, or figure_lint.txt. Remove anything confidential from your paper.", render: text}
+  - type: input
+    id: env
+    attributes: {label: Where, description: "Claude app / claude.ai / Claude Code; OS; Python version; LibreOffice installed?"}
+    validations: {required: true}

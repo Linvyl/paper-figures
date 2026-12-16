@@ -1,0 +1,19 @@
+# Lint settings for the repository. The skill's scripts use a compact style on purpose
+# (short files that Claude reads in full), so only correctness rules are enforced, not layout.
+[tool.ruff]
+target-version = "py39"
+line-length = 200
+extend-exclude = ["demo/method"]
+
+[tool.ruff.lint]
+select = ["F", "E9", "B"]
+ignore = [
+  "B905",   # zip() without strict= : Python 3.9 has no strict argument
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Figure scripts use `from figkit import *` as a small drawing language.
+"skills/paper-figures/scripts/example_*.py" = ["F403", "F405"]
+"skills/paper-figures/scripts/theme_gallery.py" = ["F403", "F405", "B023"]  # helpers are called inside the same iteration
+"skills/paper-figures/scripts/figkit.py" = ["B023"]                         # helpers are called inside the same iteration
+"demo/**/*.py" = ["F403", "F405"]

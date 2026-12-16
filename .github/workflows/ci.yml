@@ -25,6 +25,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libreoffice-impress poppler-utils fonts-liberation
 
+      - name: Lint the Python code (correctness rules in pyproject.toml)
+        run: pip install ruff && ruff check .
+
+      - name: Shared scripts are identical in the skill and the collector kit
+        run: |
+          cmp skills/paper-figures/scripts/figure_survey.py figure_collector_kit/figure_survey.py
+          cmp skills/paper-figures/scripts/palette_from_image.py figure_collector_kit/palette_from_image.py
+
       - name: Validate and pack the skill
         run: python tools/package_skill.py dist
 

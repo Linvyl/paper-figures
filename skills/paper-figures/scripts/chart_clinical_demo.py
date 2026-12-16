@@ -38,13 +38,13 @@ def main():
         else: ax.legend(handles=[Patch(color=ours, label="Proposed"), Patch(color=other, label="Comparators")], frameon=False, loc="upper left", bbox_to_anchor=(-0.02, 1.02))
 
     ax = fig.add_subplot(gs[1, 0:3]); rows = ["Full model", "Without part 1", "Without part 2", "Without part 3"]   # (c) ablation dots
-    for i, (lab, mu) in enumerate(zip(rows, (0, -1.5, -3.5, -18))):
+    for i, mu in enumerate((0, -1.5, -3.5, -18)):
         d = rng.normal(mu, 3.2, 10); d = d - d.mean() + mu; c = cat[(i + 1) % len(cat)]
         ax.scatter(d, np.full(10, i) + rng.uniform(-0.08, 0.08, 10), s=7, color=c, alpha=0.75, lw=0); ax.scatter([d.mean()], [i], marker="d", s=34, color=c, edgecolor=ink, lw=0.4, zorder=3)
     ax.axvline(0, color="#" + th.muted, lw=0.7, ls="--"); ax.set_yticks(range(4)); ax.set_yticklabels(rows); ax.invert_yaxis()
     ax.set_xlabel("Change in PPV against the full model (points); dot: one run, diamond: mean"); panel_label(ax, "c", x=-0.3)
 
-    ax = fig.add_subplot(gs[1, 3:6]); xs = np.arange(1, 11)                               # ordered setting: a ramp, not a rainbow
+    ax = fig.add_subplot(gs[1, 3:6])                                                      # ordered setting: a ramp, not a rainbow
     ramp = plt.get_cmap("Blues")(np.linspace(0.35, 0.95, 4))
     for i, (shots, c) in enumerate(zip((0, 8, 16, 32), ramp)):
         ax.bar(np.arange(4) + (i - 1.5) * 0.2, np.clip(rng.uniform(0.45, 0.6, 4) + 0.08 * i, 0, 1), width=0.2, color=c, label=f"{shots}-shot")

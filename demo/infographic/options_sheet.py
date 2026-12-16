@@ -17,7 +17,6 @@ def chev(ax, x, y, w, h, t, first=False):
     ax.add_patch(Polygon(pts, fc="#C9D0D6", ec="none")); ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=7.5, color=D, weight="bold")
 def chart(ax, x, y, w, h, kind):
     blk(ax, x, y, w, h, fc="white")
-    import numpy as np
     if kind == "bars":
         for i, v in enumerate([.9, .7, .55, .4, .3]): ax.add_patch(Rectangle((x + 2, y + h - 3 - i * (h - 4) / 5), (w - 4) * v, (h - 4) / 5 * .6, fc=G))
     elif kind == "dots":

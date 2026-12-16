@@ -46,12 +46,10 @@ for i, ((tag, name), x) in enumerate(zip(stages, cols)):
     text(x + (12 if i == 0 else 22), 8, CW - 30, 34, f"<b>{tag}</b>  <b>{name}</b>", size=13.5, color="FFFFFF" if white_on(STAGE[i]) else INK)
     h1, h2 = head[i]
     box(x + 10, 60, CW - 20, 56, f"<b>{h1}</b>\n{h2}", fill=SAND if i in FOCUS else "FFFFFF", line=None if i in FOCUS else LINE,
-        lw=1.0, r=6, size=13.5 if False else TXT, color=INK)
+        lw=1.0, r=6, size=TXT, color=INK)
     text(x + 10, 122, CW - 20, 40, how[i], size=TXT - 1, color=MUTED, align="c")
     add("img", x=x + 10, y=168, w=206, h=200, path=str(CH / charts[i]), line=None, lw=0, name=f"chart {tag}")
     text(x + 10, 376, CW - 20, 22, f"<b>{take[i]}</b>", size=TXT - 1, color=INK, align="c")
-    if i < 3:
-        pass
 
 # e: refine loop
 box(X0, 416, 4 * CW + 3 * GAP, 106, fill=PANEL, line=None, r=8, name="refine frame")

@@ -65,7 +65,7 @@ def cmd_cards(a):
         da, dk = rate(st, a.type, a.tier, "design", des); ca, ck = rate(st, a.type, a.tier, "colour", col)
         print(f"Card {i}: {des} + {col}   ({n} kept figures)")
         print(f"  look:    {D.get(des, des)}; {D.get(col, col)}")
-        print(f"  layouts: " + ", ".join(f"{l} ({c})" for l, c in lay))
+        print("  layouts: " + ", ".join(f"{l} ({c})" for l, c in lay))
         print(f"  evidence: design kept {dk}/{da} ({100 * dk / max(da, 1):.0f}%), colour kept {ck}/{ca} ({100 * ck / max(ca, 1):.0f}%)")
         for r in ex[:3]:
             print(f"  e.g. {r['fid']} (q{r['quality']}, {r['journal']} {r['label']}): {r['lesson']}")
