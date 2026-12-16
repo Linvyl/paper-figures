@@ -4,14 +4,14 @@ A Claude skill for making the figures of a research paper: method diagrams, the 
 
 Its style advice comes from a library of 1,773 published medical-AI figures from Nature-family and IEEE journals. Each figure was reviewed and labelled; 228 were kept as worth learning from.
 
-This guide covers installation in Claude (app, web and Claude Code), what the skill produces, how a session runs, and how to refine a result. It replaces two earlier skills, `paper-figures-share` and `paper-method-figure`.
+This guide covers what the skill is good and bad at (section 2), fifteen concrete use cases with what to give and what you get (section 3), installation in Claude (app, web and Claude Code), how a session runs, and how to refine a result. It replaces two earlier skills, `paper-figures-share` and `paper-method-figure`.
 
 **Install in one step**
 
 - **Claude app or claude.ai:** download `paper-figures.skill` from the [latest release](../../releases/latest) and upload it under Settings → Capabilities → Skills.
 - **Claude Code:** `/plugin marketplace add Linvyl/paper-figures`, then `/plugin install paper-figures@paper-figures-marketplace`.
 
-Details in section 4.
+Details in section 5.
 
 **In this repository**
 
@@ -20,7 +20,7 @@ Details in section 4.
 | `skills/paper-figures/` | **The skill**: `SKILL.md`, `references/`, `scripts/`, `assets/` |
 | `.claude-plugin/` | Makes the repository a Claude Code plugin and marketplace |
 | `tools/package_skill.py` | Validates the skill and packs it as `dist/paper-figures.skill` |
-| `demo/` | Two figures of how this skill was made, built with the skill itself (section 3) |
+| `demo/` | Two figures of how this skill was made, built with the skill itself (section 4) |
 | `data/` | The review labels of all 1,773 figures, without the images (`data/README.md`) |
 | `figure_collector_kit/` | The scripts that collected, reviewed and summarised the library |
 | `docs/` | The library reports and the roadmap with the decisions taken (`ROADMAP.vi.md`, in Vietnamese) |
@@ -92,18 +92,189 @@ In the general library alone, Nature flagship figures were kept at 28%. The 16% 
 
 ## 2. Strengths and weaknesses
 
-| Strengths | Weaknesses |
-| --- | --- |
-| Asks for your taste first, in at most two rounds of questions, and shows 3-5 options | Each figure is still drawn by its own script with coordinates. Layouts are not yet reusable templates, so a new figure takes real work |
-| Every label traced to the paper or the code (notation table with sources and confidence); never invents a number | It cannot see the 1,773 library figures while drawing. It learned rules and one-line lessons from them, not their geometry |
-| Editable output: native shapes in `.pptx` and `.drawio`, vector PDF, chart scripts that read your files | No illustrations. It draws boxes, lines and your images, not anatomy, devices or icons |
-| Nature and IEEE rules as data; the lint flags text below or above the venue's sizes | The style library's labels are AI judgements, not checked by a person; medical AI only; IEEE Transactions under-represented |
-| Reviews its own figure in 2-3 rounds (correct, readable, what you asked) before showing it | The lint estimates text width when it cannot find the font file. It catches many layout faults, but not all: looking at the preview stays necessary |
-| Defaults backed by counts: colour roles, grouped layouts, chart features that separate kept from dropped charts | In Claude Code you install Python packages, LibreOffice and Poppler yourself; without LibreOffice there is no diagram PDF |
-| Image licences checked; schematic by default; placeholders labelled | Not yet tested with new users or on Windows; no evaluation set yet |
-| Medical papers: participant flow with counts, patient-level split, reference standard, reporting guidelines | Asking questions costs a round trip. For a quick sketch, say "use defaults and tell me what you assumed" |
+### Strengths, and the evidence for each
 
-## 3. The quickest demo
+| Strength | Evidence you can check |
+| --- | --- |
+| **It asks before it draws.** At most four questions in one message, then 3–5 options, then a plan you approve. Your taste wins over the skill's defaults | `SKILL.md` §1 and `references/intake-ask-first.md`; the final build (`build.py --final`) refuses to run while required answers are missing |
+| **Labels are traced, never invented.** Every symbol, name and number in the figure goes into a notation table with its source (paper section, code file and line) and a confidence level. Paper and code disagree → it stops and asks | `references/notation-and-sources.md`; every demo ships its `notation_table.md` |
+| **Files you can edit.** Diagrams are native shapes in `.pptx` and `.drawio`, plus a vector PDF and SVG. Charts are a Python script that reads your result files | Open `demo/infographic/build/figure.pptx`: every box and label can be moved or retyped |
+| **Venue rules as data.** Nature and IEEE widths, fonts and text sizes are in `venues.json`; the lint flags any label below or above the limit at print size | `skills/paper-figures/scripts/venues.json`, checked against the official guides on 17 December 2026 |
+| **It reviews itself before you see anything.** Three rounds: correct, readable, what you asked. It also checks the greyscale version | `demo/*/build/review_log.md`: in the infographic, round 1 caught a wrong number and round 2 a text overflow |
+| **Defaults backed by counts, not taste.** Layouts, colours and chart features are ranked by how often they were kept among 1,773 published medical-AI figures | Section 1; `python scripts/style_library.py rates --type M --dim layout` |
+| **Medical papers handled properly.** Participant flow with counts, patient-level split, external cohort, reference standard, reporting guidelines, de-identified images | `references/medical-figures.md`, `example_medical_flow.py` |
+| **Image licences are checked.** Real images only from you, an openly licensed source or the paper's dataset, each logged with its licence; otherwise a schematic | `references/image-sourcing.md`; every figure ships `image_sources.md` |
+
+### Weaknesses, what they mean for you, and what to do
+
+| Weakness | What it means in practice | What to do |
+| --- | --- | --- |
+| **Each figure is a script with coordinates.** Layouts are not reusable templates yet | A new figure takes a few build-and-look cycles, not one click. Large changes ("swap the layout") mean a new script | Pick the layout in the options round, where it costs nothing; ask for one change at a time afterwards |
+| **It cannot see the library figures while drawing.** It learned labels, lessons and counts, not the pictures | Advice like "titled columns are kept 28% of the time" is sound, but it cannot copy the feel of a specific figure it once saw | Attach 1–3 figures you like; it reads their colours and style from your files |
+| **No illustrations.** It draws boxes, lines, text, charts and your images | No anatomy, organs, devices, icons, 3D renders or cartoon artwork | Supply the artwork as images (with licence), or draw it elsewhere and let the skill lay it out |
+| **The style evidence is narrow.** Medical AI only; labels by AI reviewers, not checked by a person; 81% of kept figures are Nature Portfolio; only 97 figures from IEEE Transactions | For computer vision, NLP or physics papers the rules still apply but are less tailored. Treat percentages as strong hints, not laws | Give your own references; they always win |
+| **The lint is a helper, not a judge.** Text widths are measured from font files when found, estimated otherwise; it does not see aesthetics | A clean lint does not mean a good figure; a density note does not always mean a bad one | Look at `figure_preview.png` and `figure_gray.png` yourself every time |
+| **The bundled examples use one fixed text size.** They are above Nature's 7 pt and below IEEE's 9 pt | Starting from an example, the sizes must be set for your venue | The skill does this when you name the venue; charts adapt automatically through `apply_venue` |
+| **Tooling on your machine (Claude Code).** Python packages, LibreOffice and Poppler are yours to install | Without LibreOffice: no diagram PDF or SVG. On a Mac you still get a PNG preview | Section 5 has the commands; the Claude app needs nothing |
+| **Questions cost a round trip.** | Slower than "just draw something" | Say "use defaults and tell me what you assumed"; it lists every default at the top |
+
+### How far it has been tested (honestly)
+
+| Tested | Not yet tested |
+| --- | --- |
+| Every bundled example builds lint-clean; the chart self-test passes; the CI runs both on Linux for every change | No outside user has run it on a real paper yet |
+| Two demo figures built with the skill, both about the skill itself; the infographic went through the full gate (section 4) | No evaluation set comparing its figures with human-made ones |
+| macOS, Python 3.9, in Claude Code | claude.ai and the Claude app (same skill, not yet tried there); Windows; the minimal-fix and figure-check procedures have no bundled test |
+
+If you use it on a real paper, an issue telling what worked and what did not is the most useful contribution you can make.
+
+---
+
+## 3. Use cases, one by one
+
+Maturity in the table: **Demonstrated**: built end to end in this repository, files in `demo/`. **Example**: a bundled example script builds lint-clean in the CI; your figure starts from it. **Procedure**: a written procedure the skill follows, with no bundled test.
+
+| # | You want to... | Branch | Starts from | Maturity |
+| --- | --- | --- | --- | --- |
+| 1 | Draw a method, architecture or pipeline figure | method | `example_pipeline.py`, `example_two_panel.py` | Example |
+| 2 | Redraw or restyle a figure you already have | method (or the branch of that figure) | your old figure as content | Example |
+| 3 | Make the Figure 1 teaser | intro-teaser | `example_teaser.py` | Example |
+| 4 | Show the problem and your idea (motivation) | motivation | `example_motivation.py` | Example |
+| 5 | Compare methods on real images (qualitative) | qualitative | `example_qualitative.py` | Example |
+| 6 | Plot results, ablations, trade-offs, distributions | charts | `chart_demo.py` | Example |
+| 7 | Plot clinical results (ROC across sites, small multiples, ablation dots, timeline ribbons) | charts + medical | `chart_clinical_demo.py` | Example |
+| 8 | Draw a participant flow or data split | medical | `example_medical_flow.py` | Example |
+| 9 | Draw a clinical AI pipeline with data, model and evaluation lanes | method + medical | `example_medical_pipeline.py` | Example |
+| 10 | Draw a video or time-series method (timelines, phases) | method + medical | `example_surgical_video.py` | Example |
+| 11 | Make an overview or infographic that mixes diagram and charts | method, charts inset | `demo/infographic/` | Demonstrated |
+| 12 | Fix a few wrong labels in a PDF figure without its source | minimal-fix | | Procedure |
+| 13 | Check a figure against the paper | any | | Procedure |
+| 14 | Make all figures of a paper look like one family | all | `figure_profile.json` | Example |
+| 15 | Resize a figure for another venue, a poster or slides | any | `venues.json` | Example |
+
+### 1. Method, architecture or pipeline figure
+
+- **When:** your paper has a method section and needs its main diagram.
+- **Give:** the paper draft or a method description. Add the codebase (config, model definition, training script) if layer counts, shapes, what is frozen or the order of operations matter. Add 1–3 figures whose look you like, and the venue.
+- **Say:** "Draw the method figure for Section 3 of the attached paper. Nature Medicine, two columns. The contribution is the memory module."
+- **You get:** `.pptx`, `.drawio`, PDF, SVG, PNG preview, greyscale preview, the script, the notation table, the review log.
+- **Watch out:** it draws only what the notation table supports. If the paper does not say how many layers, the figure will not show a number until you point to the code. If the paper and the code disagree, it stops and asks you which one is right.
+
+### 2. Redraw or restyle an existing figure
+
+- **When:** you have a figure that is cluttered, off-brand or made in a hurry, and want it redone cleanly.
+- **Give:** the old figure (image or PDF) **and** the paper. The old figure is read for content only; the paper decides the labels.
+- **Say:** "Redraw Figure 2 in the style of the attached reference. Keep every block, fix the colours, make it fit 89 mm."
+- **You get:** a new figure as native shapes, plus a list of every place where the old figure disagreed with the paper.
+- **Watch out:** it does not trace a bitmap into shapes automatically; it rebuilds the figure from the content. Artwork inside the old figure (icons, organ drawings) comes back only if you give it as image files with a licence.
+
+### 3. Figure 1 teaser
+
+- **When:** the first figure must say in seconds what the paper does and why it matters.
+- **Give:** the abstract and the one claim the reader should remember; any key result number with its source.
+- **Say:** "Make a Figure 1 teaser: the input, our method as one block, and the headline result. One column."
+- **Watch out:** a teaser tempts towards artwork. The skill keeps to boxes, real images and one result; illustrations must come from you.
+
+### 4. Motivation figure
+
+- **When:** you want to show what is wrong with the current approach and how your idea fixes it.
+- **Give:** the failure of the existing approach in one sentence, and your idea in one sentence.
+- **Say:** "Motivation figure: existing methods process frames independently and lose context; ours keeps a memory. Show both side by side."
+- **You get:** the two approaches drawn with the same geometry, so the only visible difference is the one that matters.
+
+### 5. Qualitative comparison
+
+- **When:** you need to show real inputs and outputs: predictions against the reference, attention maps, generated samples, failure cases.
+- **Give:** the image files at source resolution, the list of methods in the order of your tables, and how the cases were chosen (random, a rule such as the median Dice, or by hand).
+- **Say:** "Qualitative grid: 4 cases × input, ground truth, 3 baselines, ours. Cases are the median by Dice. Add one failure case of ours. Zoom inset on the lesion."
+- **Watch out:** it will not pick examples that flatter your method. If you ask it to select, it applies a stated rule and writes the rule in the caption. Patient images must be de-identified.
+
+### 6. Result charts
+
+- **When:** bars, lines, scatter plots, heatmaps, ablations, training curves, trade-offs, distributions.
+- **Give:** the result files (CSV, JSON or logs), not a screenshot or a table typed from memory. Say which method is yours.
+- **Say:** "Plot the ablation from `results.csv`: one row per removed component, dots for each of the five seeds, ours highlighted."
+- **You get:** a Matplotlib script that reads your files, the chart as vector PDF and 300 dpi PNG, and a CSV of the plotted values. Defaults follow what separated kept from dropped published charts: direct labels instead of legends, no top or right spines, shared axes, one highlighted series.
+- **Ready-made patterns:** paired differences, compute trade-off with a Pareto frontier, layered areas, annotated heatmap, trend plus dumbbell (`chart_demo.py`).
+- **Watch out:** it refuses to read numbers off a picture. If a number has no file behind it, it is left out.
+
+### 7. Clinical result charts
+
+- **When:** results of a clinical or medical-imaging model across sites, datasets or time.
+- **Give:** per-case predictions and labels per site or cohort, not only the summary numbers; per-run results for ablations.
+- **Say:** "ROC per external site, titled Train: A → Test: B, with the spread over runs as a band and AUC in the legend."
+- **Ready-made patterns** (`chart_clinical_demo.py`, measured from published clinical AI figures): ROC with a band across runs, highlight bars in small multiples (ours dark, comparators one colour), ablation dots with one dot per run, an ordered colour ramp, and a timeline ribbon of reference against predicted phases.
+- **Watch out:** bands and intervals must come from your data. It does not make up a confidence interval for a single summary number. Other clinical charts (calibration, Bland–Altman, decision curves) are drawn from basic Matplotlib with the same style, without a bundled example.
+
+### 8. Participant flow or data split
+
+- **When:** a clinical or diagnostic paper must show who was screened, excluded, split and analysed (CONSORT-AI, STARD-AI, TRIPOD+AI, CLAIM).
+- **Give:** the counts at every step and the reasons for exclusion, and which guideline applies.
+- **Say:** "STARD flow diagram: 12,430 screened, exclusions by reason, patient-level split into train, validation, internal test, plus the external cohort."
+- **You get:** a flow diagram where the counts add up; it checks the arithmetic and tells you where it does not.
+- **Why it matters:** none of the 39 published participant flows in the library was good enough to keep. This figure is built from the reporting guidelines, not from published examples.
+
+### 9. Clinical AI pipeline
+
+- **When:** data, model and evaluation are separate concerns, and medical readers expect to see the cohorts, the reference standard and the intended use.
+- **Give:** the same as case 1, plus the cohorts and the reference standard.
+- **Starts from:** three tagged lanes (`example_medical_pipeline.py`) and a restrained theme (`med-nature`, `clin-*`) if you have no reference.
+
+### 10. Video or time-series method
+
+- **When:** your method works on frames, phases or events over time (surgical video, ECG, monitoring).
+- **Give:** the temporal structure (clip, frame, phase) and the levels of the hierarchy.
+- **You get:** nested timelines with zoom guides (`example_surgical_video.py`).
+
+### 11. Overview or infographic with charts inside
+
+- **When:** a graphical overview, a thesis chapter opener, a project summary or a poster panel that tells a story with numbers.
+- **Give:** the story in 3–5 stages and the data files for each chart.
+- **You get:** the diagram as native shapes with the charts placed inside as 600 dpi images, plus their vector PDFs. See `demo/infographic/`: it went through the full gate, three review rounds and a greyscale fix.
+- **Watch out:** inside the `.pptx` and `.drawio` the charts are images. To restyle a chart, edit its script and rebuild.
+
+### 12. Fix a few labels in a PDF figure
+
+- **When:** the paper is nearly final, only a symbol or a number is wrong, and the source file is lost.
+- **Give:** the PDF (or the figure as a vector PDF) and the exact changes.
+- **Say:** "In Figure 3, change X_s to F_s everywhere and 0.87 to 0.89. Do not touch anything else."
+- **You get:** the same figure with only those labels changed, and a pixel comparison proving that nothing else moved.
+- **Watch out:** this is an edit of the PDF, not of the source. If the original font is not on the machine, the nearest font is used and named. If you have the source, it fixes the source instead.
+
+### 13. Check a figure against the paper
+
+- **When:** before submission, or when a co-author changed the text but not the figure.
+- **Give:** the figure and the paper (and the code, if the figure shows implementation details).
+- **Say:** "Check Figure 2 against the paper and the code. List every mismatch."
+- **You get:** a list of mismatches in notation, names, numbers, order of operations and what is trained or frozen, each with its location. Nothing is redrawn unless you ask.
+
+### 14. A consistent family of figures for one paper
+
+- **When:** a paper has a method figure, a teaser and several charts, and they should look like they belong together.
+- **How:** your answers are saved in `figure_profile.json` for the paper. The next figure needs a one-line confirmation, not a new round of questions. One theme drives both the diagrams and the charts (`themes.apply_to_charts`), so "ours" has the same colour everywhere.
+- **Say:** "Use the same theme and profile as the method figure for the results charts."
+
+### 15. Another venue, a poster, slides or a thesis
+
+- **When:** the paper moves from a Nature-family journal to IEEE, or a figure goes on a poster or slide.
+- **Say:** "Rebuild this figure for IEEE TMI, 3.5 in" or "Poster version, 30 cm wide, smallest text 18 pt".
+- **What changes:** width and text sizes follow the new venue, and the lint checks them. Charts adapt automatically; diagram text sizes are set in the script, and the skill adjusts them.
+- **Watch out:** a Nature figure (5–7 pt) moved to IEEE (9–10 pt) has less room for text: expect shorter labels or fewer blocks, and the skill will say what it cut. For HTML or SVG diagrams for the web or documentation, the skill hands over to the diagram-design skill.
+
+### Not a good fit
+
+| You want | Why not | Instead |
+| --- | --- | --- |
+| Anatomy, devices, icons, 3D renders, cartoon artwork | It draws shapes, text, charts and your images only | Draw or license the artwork; let the skill lay it out |
+| Numbers read off a screenshot or a PDF table | It never types numbers without a file behind them | Export the results as CSV or JSON |
+| The best-looking examples picked for you | Cherry-picking is refused | Give a selection rule; it applies it and says so |
+| A figure in one shot with no questions | The gate exists so the figure matches your taste | Say "use defaults and tell me what you assumed" |
+| Tables | Not a table tool | Use LaTeX `booktabs` or your editor |
+| Interactive or web diagrams | Output is for print | Hand over to the diagram-design skill (HTML and SVG) |
+
+---
+
+## 4. The quickest demo
 
 Both figures below were made with the skill, about the skill.
 
@@ -145,7 +316,7 @@ Its lint keeps one advisory note: 16 blocks, above the density budget of about 1
 
 ---
 
-## 4. Installation
+## 5. Installation
 
 ### The `.skill` file
 
@@ -207,7 +378,7 @@ Use only one of the three, or Claude will see two copies of the skill.
 
 ---
 
-## 5. Input and output
+## 6. Input and output
 
 ### Input: what to give
 
@@ -245,7 +416,7 @@ The diagram files contain native shapes, not pictures: you can move a box or ret
 
 ---
 
-## 6. How a session runs
+## 7. How a session runs
 
 ### Step 1: ask, and attach what you have
 
@@ -310,15 +481,15 @@ The first build never goes straight to you. Claude reviews it in two or three ro
 2. **Readable and clean?** Lint at the venue's text limits, a look at the preview and the greyscale version, and a check for the faults that sank most published figures: overloaded, crude, clashing colours, monotonous.
 3. **What you asked for?** Each item on your numbered list.
 
-You receive the figure, the files listed in section 5, and a short table of what each round found and fixed.
+You receive the figure, the files listed in section 6, and a short table of what each round found and fixed.
 
 ### Step 6: refine
 
-Say what to change, one thing at a time (section 7). It rebuilds, re-checks and says what changed. Your remarks about taste are saved in a small profile for the paper, so the next figure only needs a one-line confirmation.
+Say what to change, one thing at a time (section 8). It rebuilds, re-checks and says what changed. Your remarks about taste are saved in a small profile for the paper, so the next figure only needs a one-line confirmation.
 
 ---
 
-## 7. Refining a result you are not happy with
+## 8. Refining a result you are not happy with
 
 ### If the look is wrong
 
@@ -364,7 +535,7 @@ Open `figure.pptx` or `figure.drawio`, edit and export. If you want the change k
 
 ---
 
-## 8. What the style library contributes, and what it does not
+## 9. What the style library contributes, and what it does not
 
 **What was collected:**
 
@@ -427,7 +598,7 @@ python style_library.py show F0010 C0439 --images DIR               # one figure
 
 ---
 
-## 9. Venues
+## 10. Venues
 
 | | Nature portfolio | IEEE |
 | --- | --- | --- |
@@ -441,7 +612,7 @@ These were checked against the official guides on 17 December 2026. Your own cho
 
 ---
 
-## 10. Images and licences
+## 11. Images and licences
 
 The skill never puts an image of unknown licence into a final figure.
 
@@ -452,7 +623,7 @@ The skill never puts an image of unknown licence into a final figure.
 
 ---
 
-## 11. Themes
+## 12. Themes
 
 Thirteen bundled themes are available as a fallback:
 
@@ -464,7 +635,7 @@ Say "show me the theme gallery" to see them all on the same sample diagram. A th
 
 ---
 
-## 12. Medical and clinical papers
+## 13. Medical and clinical papers
 
 Say that the paper is clinical, and name the journal and the reporting guideline if one applies (CONSORT-AI, STARD-AI, TRIPOD+AI, CLAIM). The skill then also:
 
@@ -476,11 +647,11 @@ Say that the paper is clinical, and name the journal and the reporting guideline
 
 ---
 
-## 13. Limits
+## 14. Limits
 
 - Text widths in the lint are measured with the font files found on the machine, or estimated if none is found. Look at the preview as well.
 - The `.drawio` file is checked by re-rendering it with a script; it is not opened in the draw.io application during the build.
-- In Claude Code, diagram PDFs and SVGs need LibreOffice and Poppler (section 4). On a Mac without them, `build.py` still writes the PNG preview and the greyscale image, drawn from the `.drawio` by Quick Look.
+- In Claude Code, diagram PDFs and SVGs need LibreOffice and Poppler (section 5). On a Mac without them, `build.py` still writes the PNG preview and the greyscale image, drawn from the `.drawio` by Quick Look.
 - Tested here with Python 3.9 on macOS. `check_drawio.py` used syntax that only Python 3.12 accepts; fixed on 17 December 2026.
 - Diagram types without a bundled example (sequence diagrams, swimlanes, Gantt charts and similar) are built from basic shapes.
 - It asks before drawing. To skip the questions, say "use defaults and tell me what you assumed".
@@ -488,13 +659,13 @@ Say that the paper is clinical, and name the journal and the reporting guideline
 
 ---
 
-## 14. Troubleshooting
+## 15. Troubleshooting
 
 | Symptom | Try |
 | --- | --- |
 | It drew without asking | "Ask me the questions first" |
 | A different skill answered | Remove `paper-figures-share` and `paper-method-figure` from your skills |
-| No PDF or preview in Claude Code | Install LibreOffice and Poppler (section 4) |
+| No PDF or preview in Claude Code | Install LibreOffice and Poppler (section 5) |
 | The final build is refused | It is waiting for answers: venue, width, images, content source, look. Answer them, or say "use defaults" |
 | Fonts look different in PowerPoint | The font is not installed locally. Ask for Arial, or install the font |
 | A symbol renders oddly (hats, bars, subscripts) | Say which symbol and where |
@@ -503,7 +674,7 @@ Say that the paper is clinical, and name the journal and the reporting guideline
 
 ---
 
-## 15. Credits
+## 16. Credits
 
 - Diagram-discipline rules are adapted from the diagram-design skill by Cathryn Lavery (MIT licence): https://github.com/cathrynlavery/diagram-design
 - Medical journal palettes use colour values from the ggsci R package: https://github.com/nanxstats/ggsci
@@ -514,7 +685,7 @@ Full notices are in `THIRD_PARTY.md` inside the skill.
 
 ---
 
-## 16. Contributing
+## 17. Contributing
 
 Adding a venue is mostly data: one entry in `skills/paper-figures/scripts/venues.json` and a section in `references/venue-specs.md`. New themes, examples and rules are welcome too. See `CONTRIBUTING.md`. Every pull request is checked by the CI: the skill is validated and packed, the chart self-test runs, every example and the infographic demo are built and must lint clean.
 
