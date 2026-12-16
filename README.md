@@ -8,6 +8,20 @@ Its style advice comes from a library of 1,773 published medical-AI figures from
 
 This guide covers what the skill is good and bad at (section 2), fifteen concrete use cases with what to give and what you get (section 3), installation in Claude (app, web and Claude Code), how a session runs, and how to refine a result. It replaces two earlier skills, `paper-figures-share` and `paper-method-figure`.
 
+**Who it is for**
+
+The method figure is the first thing a reviewer looks at, and often the last thing finished. This skill is for researchers, PhD and master's students, and anyone preparing a paper, thesis, poster or talk who would rather spend the week before a deadline on the science than on moving boxes. It helps most if:
+
+- **You have lost evenings, and some goodwill from your neck and shoulders, to aligning boxes.** Nudging blocks a pixel at a time, recolouring them one by one, and starting over when the layout changes. The skill builds the figure from a script, so the layout is aligned and the colours are consistent from the first draft, and you still get `.pptx` and `.drawio` files to edit yourself.
+- **Your notation changes from page to page.** $x_t$ in the figure, $\mathbf{x}^{(t)}$ in the text, `x_t` in the code. Every label is checked against the paper and the code, and a notation table records where each symbol comes from.
+- **Your figure describes a model your code no longer runs.** A module that was removed, operations in the wrong order, a frozen encoder drawn as trainable. When the paper leaves a detail open, the skill asks for the codebase, takes the value from it and records the file and line. Without code or an answer, it leaves the detail out rather than guess.
+- **You have tried to fix an AI-generated figure image.** Arrows that point nowhere, flows that loop back on themselves, misspelt labels, and every fix breaking something else. Here the figure is shapes and real text, not pixels: a lint checks for overlapping text, lines through labels, hidden arrowheads and slanted arrows, and a wrong label is a one-line change.
+- **Your figures look like they came from different papers.** One palette, one font and one arrow style across every figure.
+- **You submit to Nature-family or IEEE venues** and do not want to look up column widths and minimum font sizes again.
+- **You work on medical or clinical AI**, where figures also need participant flows with counts, patient-level splits and properly licensed images.
+
+It is not the right tool if you want a finished figure without describing your paper: it asks about your method and your preferences first, because a few questions up front cost less than a redraw (section 2).
+
 **Install in one step**
 
 - **Claude app or claude.ai:** download `paper-figures.skill` from the [latest release](../../releases/latest) and upload it under Settings → Capabilities → Skills.
