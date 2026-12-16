@@ -3,7 +3,6 @@
 [tool.ruff]
 target-version = "py39"
 line-length = 200
-extend-exclude = ["demo/method"]
 
 [tool.ruff.lint]
 select = ["F", "E9", "B"]

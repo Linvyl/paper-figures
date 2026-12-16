@@ -22,7 +22,7 @@ Details in section 5.
 | `skills/paper-figures/` | **The skill**: `SKILL.md`, `references/`, `scripts/`, `assets/` |
 | `.claude-plugin/` | Makes the repository a Claude Code plugin and marketplace |
 | `tools/package_skill.py` | Validates the skill and packs it as `dist/paper-figures.skill` |
-| `demo/` | Two figures of how this skill was made, built with the skill itself (section 4) |
+| `demo/` | An infographic and a method figure about this skill, built with the skill itself (section 4) |
 | `data/` | The review labels of all 1,773 figures, without the images (`data/README.md`) |
 | `figure_collector_kit/` | The scripts that collected, reviewed and summarised the library |
 | `docs/` | The library reports and the roadmap with the decisions taken (`ROADMAP.vi.md`, in Vietnamese) |
@@ -125,7 +125,7 @@ In the general library alone, Nature flagship figures were kept at 28%. The 16% 
 | Tested | Not yet tested |
 | --- | --- |
 | Every bundled example builds lint-clean; the chart self-test passes; the CI runs both on Linux for every change | No outside user has run it on a real paper yet |
-| Two demo figures built with the skill, both about the skill itself; the infographic went through the full gate (section 4) | No evaluation set comparing its figures with human-made ones |
+| Three demo figures built with the skill, all about the skill itself; the infographic and the method figure went through the full gate (section 4) | No evaluation set comparing its figures with human-made ones |
 | macOS, Python 3.9, in Claude Code | claude.ai and the Claude app (same skill, not yet tried there); Windows; the minimal-fix and figure-check procedures have no bundled test |
 
 If you use it on a real paper, an issue telling what worked and what did not is the most useful contribution you can make.
@@ -276,11 +276,19 @@ Maturity in the table: **Demonstrated**: built end to end in this repository, fi
 
 ---
 
-## 4. The quickest demo
+## 4. The quickest demo: two kinds of figure, same skill
 
-Both figures below were made with the skill, about the skill.
+The figures below were made with the skill, about the skill. They show the two kinds of figure it is most often asked for, side by side, in the same palette and at the same Nature size, so you can compare them:
 
-### The infographic: a full session
+| | **Infographic** (graphic) | **Method figure** |
+| --- | --- | --- |
+| Answers | *What happened, and what did the numbers show?* | *How does it work, step by step?* |
+| Built from | Stages plus statistical charts | Blocks, labelled arrows and one zoomed inset, no charts |
+| Colour means | Data: Nature or IEEE, kept or dropped | Roles: your decisions, built into the skill, what you receive |
+| In a paper | Overview, graphical abstract, poster panel | The method section's main diagram |
+| Use case (section 3) | 11 | 1 |
+
+### Infographic: how the skill was made
 
 This one went through the whole gate as a user would. The request was "an infographic of how this skill was made, in English, vivid, with statistical charts inside the one figure". The answers given were: Nature, schematic, no reference figure. From the options offered, the user picked a chevron-and-chart layout and a navy, coral and sand palette, then approved the plan. The skill then reviewed its own work in three rounds before showing it. Round 1 caught a wrong number (the old gate asked 13 questions, not about 20).
 
@@ -299,9 +307,26 @@ python ../../skills/paper-figures/scripts/build.py infographic.py build --width-
 
 `build/` then holds `figure.pptx` and `figure.drawio` to edit, `figure_preview.png`, `figure_gray.png` and `figure_lint.txt`. It also holds the delivery files every figure gets: `notation_table.md`, `review_log.md` (the three rounds) and `image_sources.md` ("none, schematic only"). With LibreOffice and Poppler installed, the same command also writes `figure.pdf` and `figure.svg`. On a Mac without them, the preview is drawn from the `.drawio`, as it was for the image above. The charts sit in the `.pptx` and `.drawio` as 600 dpi images; their vector PDFs are in `charts/`.
 
+### Method figure: how a session runs
+
+This one also went through the gate. The request was "remake the method figure". The answers: show options, Nature at 7.2 in, and emphasise asking first. From the options sheet (`demo/method/options_round2.png`: four layouts with the share of published method figures kept for each, plus three palettes), the user picked **an overview with a zoomed inset** and the **navy, coral and sand** palette, then approved the plan.
+
+![How a paper-figures session runs: method figure](demo/method/build/figure_preview.png)
+
+**Top row.** You and your sources feed the five steps: **a** ask first, **b** ground the facts in a notation table, **c** pick the branch, **d** build, **e** review, then deliver. The arrows say what passes between steps. The dashed loop is the fix from review back to build.
+
+**Inset.** Step **a**, the part this skill is built around: Round 1 asks at most four questions, Round 2 offers 3–5 options, and the plan waits for your yes. The style library and the venue rules feed it.
+
+Every label is traced to `SKILL.md` in `demo/method/build/notation_table.md`. The review caught two labels that did not match it ("3 rounds" is really "2–3 rounds"; style cards first appear in round 1) and one alignment fault. The lint keeps one advisory note: 15 blocks against about 14 advised. The plan kept the inset whole rather than cut it.
+
+```bash
+cd demo/method
+python ../../skills/paper-figures/scripts/build.py method_figure.py build --width-in 7.2 --venue nature
+```
+
 ### The simple version
 
-An earlier, diagram-only figure of the same story: chevron stage banners, one hue from light to dark for the ordered stages, and greys plus one accent on the two results.
+An earlier, diagram-only version of the infographic's story: chevron stage banners, one hue from light to dark for the ordered stages, and greys plus one accent on the two results.
 
 ![How the paper-figures skill was made](demo/skill_story.png)
 

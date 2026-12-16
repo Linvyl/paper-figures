@@ -35,3 +35,7 @@ This product includes color specifications and designs developed by Cynthia Brew
 ## Trademarks
 
 Nature, Nature Medicine, Nature Biomedical Engineering, Scientific Reports and npj are trademarks of Springer Nature. IEEE is a trademark of the Institute of Electrical and Electronics Engineers. NEJM, The Lancet and JAMA are trademarks of their owners. Claude is a trademark of Anthropic. These names are used only to say which venue's published rules or figures a setting refers to. This project is not affiliated with, endorsed or sponsored by any of them.
+
+## Own code
+
+`scripts/research_figures.py` and `scripts/chart_self_test.py` (the self-test still prints their working name, "research-figure-craft") were written by the author of this skill together with Claude, like the rest of the scripts, and are covered by the repository's MIT licence.

@@ -66,6 +66,7 @@ jobs:
           python $S/build.py infographic.py "$RUNNER_TEMP/demo/infographic" --width-in 7.2 --venue nature
           cd ..
           python $S/build.py make_skill_story.py "$RUNNER_TEMP/demo/story" --width-in 7.2 --venue nature
+          cd method && python $S/build.py method_figure.py "$RUNNER_TEMP/demo/method" --width-in 7.2 --venue nature && cd ..
           # the infographic must be clean; the older story figure carries an advisory density note
           grep -q " 0 finding(s)" "$RUNNER_TEMP/demo/infographic/figure_lint.txt" || { cat "$RUNNER_TEMP/demo/infographic/figure_lint.txt"; exit 1; }
 

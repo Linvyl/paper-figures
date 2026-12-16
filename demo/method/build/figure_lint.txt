@@ -1,0 +1,5 @@
+[size] canvas 1000 pt wide, printed at 7.2 in: scale 0.518; smallest text 10.5 pt on canvas = 5.4 pt in print
+[size] ok: every label is at least 5 pt in print
+[venue] ok: no label above the nature maximum of 7 pt
+[density] 15 labelled blocks and 12 arrows; above about 14 blocks or 18 arrows consider merging blocks that always travel together, or an overview figure plus a detail figure
+lint: 31 labels, 51 shapes, 12 arrows checked; 1 finding(s)
