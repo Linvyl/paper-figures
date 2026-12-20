@@ -3,7 +3,7 @@
   python style_profile.py save  PROFILE.json key=value ...   add or change answers
   python style_profile.py missing [PROFILE.json]        list the questions not answered yet
 Keys: references (files the user dropped in), likes (what they like in them), theme (bundled name or a theme JSON path),
-colours (hex list they gave), font, venue (nature/ieee/... as in venues.json), width_in, panel_tags (a or A), grayscale (yes/no),
+colours (hex list they gave), font, venue (nature/ieee/miccai/icdar/iccv/... as in venues.json), width_in, panel_tags (a or A), grayscale (yes/no),
 density (airy/balanced/dense), block_style (filled/outlined), corners (square/rounded), arrows (thin/block), language,
 avoid (things they dislike), text_pt (the user's own text size when it differs from the venue), content_source
 (paper+code / paper / description / none), images (own / search-open / schematic / placeholder), criteria (the numbered
@@ -27,7 +27,7 @@ QUESTION = dict(
     avoid="Anything you dislike and want avoided (icons, gradients, a colour, dashed frames)?",
     content_source="What can you share about the method: the paper, a description, the codebase (config, model, training script)?",
     images="Real images in the figure: your own, open-licensed ones I search for, a schematic, or placeholders to confirm later?",
-    text_pt="Text size: the venue's (Nature 5-7 pt, IEEE about 9-10 pt) or larger?",
+    text_pt="Text size: the venue's (Nature 5-7 pt, IEEE about 9-10 pt, MICCAI/ICDAR at least 6 pt, ICCV close to the body text) or larger?",
     criteria="Anything else the figure must do or must not do?")
 
 

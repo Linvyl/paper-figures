@@ -116,6 +116,9 @@ def main():
         if a.width_in:
             k = a.width_in * 72 / W; small = sorted((t for t in texts if t["size"] * k < a.min_pt - 1e-6), key=lambda t: t["size"])
             add(f"[size] canvas {W:.0f} pt wide, printed at {a.width_in} in: scale {k:.3f}; smallest text {zmin:g} pt on canvas = {zmin * k:.1f} pt in print")
+            widest = (ven.get("widths_in") or {}).get("double")
+            if widest and a.width_in > widest + 0.05:
+                add(f"[venue] WARNING printed width {a.width_in} in is wider than the widest {a.venue} figure ({widest} in): build at {widest} in or less")
             if small:
                 add(f"[size] WARNING {len(small)} label(s) below {a.min_pt:g} pt in print; to reach {a.min_pt:g} pt a label needs at least {a.min_pt / k:.1f} pt on this canvas")
                 for t in small[:12]: add(f"         {t['size'] * k:.1f} pt  '{t['text'][:50]}'")

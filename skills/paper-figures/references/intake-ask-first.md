@@ -16,14 +16,23 @@ Use the question tool with tappable choices when one is available; otherwise ask
 
 | # | Ask | Choices to offer | Saved as |
 | --- | --- | --- | --- |
-| 1 | **What is this figure, and what must a reader take from it?** | method, Figure 1 / teaser, motivation, qualitative, chart, participant flow, fix an existing figure; plus one sentence for the message | `kind`, `criteria` |
+| 1 | **Which kind of figure, and what must a reader take from it?** "Bạn muốn tạo figure thể loại nào?" | teaser (Figure 1), motivation, method / pipeline, architecture, qualitative comparison, chart (results, ablation), dataset / samples, participant flow, fix an existing figure; plus one sentence for the message | `kind`, `criteria` |
 | 2 | **What can you share about the content?** "Send whatever you have: (1) the paper or a method description, (2) if there is no paper yet, describe the method in words, (3) the codebase if possible: the repository, or at least the config, model definition and training script, so the numbers in the figure are right." | paper + code, paper only, description, nothing more | `content_source` |
 | 3 | **Do you already have a look in mind?** "Drop in anything you like: example figures, images, a journal or paper name, a folder of references." | I have references; show me style cards; you decide (gives more options in round 2); plus "anything to avoid?" | `references`, `likes`, `avoid` |
-| 4 | **Venue and images.** Which journal (suggest Nature or IEEE if none yet), one or two columns; and real images: own, search for open-licensed ones, schematic, or placeholders | venue list from `venues.json`; the four image choices of `image-sourcing.md` | `venue`, `width_in`, `images` |
+| 4 | **Which venue do you aim for, and images?** "Bạn aim venue nào?" | MICCAI, ICCV (or CVPR, WACV), ICDAR, Nature portfolio, IEEE journal, other (name it); one or two columns; and real images: own, search for open-licensed ones, schematic, or placeholders (`image-sourcing.md`) | `venue`, `width_in`, `images` |
+
+**Venues with their own branch.** MICCAI, ICCV and ICDAR each have a library of reviewed figures from their own papers (`venue-findings.md`): rules from the official author kit, printed text sizes measured in published PDFs, and per kind of figure what reviewers kept, with keep rates and how many figures each rate rests on. Nature and IEEE have the medical-AI library (`figure-library-findings.md`). Use the venue's own findings for that venue's options and cards:
+
+```bash
+python scripts/style_library.py venue --venue miccai --category method       # kept looks, layouts, colours, measured sizes
+python scripts/style_library.py venue --venue iccv --category qualitative --examples 6
+```
+
+**A venue or kind of figure not in the list.** Do not refuse and do not pretend there is data for it. Use the closest family for the rules (a Springer LNCS venue such as ECCV, MICCAI workshops or ICDAR workshops follows `miccai`/`icdar`; CVPR, WACV and BMVC follow `iccv`; ACM, Elsevier and most journals follow `generic` plus the journal's own guide, which the user or you read first), and the general findings across all venues (`style_library.py venue --venue all --category ...`). Say in one line which rules and which findings you used, and that the venue's own guide wins.
 
 Ask for the codebase once, with the reason, and do not insist. "No" or "not now" is an answer.
 
-**When the user has no reference** (question 3), show 4-6 style cards for the kind of figure they need, from the style library:
+**When the user has no reference** (question 3), show 4-6 style cards for the kind of figure they need, from the style library of the venue they aim for (above), or for Nature and IEEE:
 
 ```bash
 python scripts/style_library.py cards --type M --tier nature-flagship    # M, C, Q, S or D; tier from the venue

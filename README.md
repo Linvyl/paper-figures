@@ -2,9 +2,9 @@
 
 [![check and release](https://github.com/Linvyl/paper-figures/actions/workflows/ci.yml/badge.svg)](https://github.com/Linvyl/paper-figures/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Linvyl/paper-figures)](https://github.com/Linvyl/paper-figures/releases/latest) [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-A Claude skill for making the figures of a research paper: method diagrams, the Figure 1 teaser, motivation figures, qualitative comparisons and data charts. It asks about your taste before it draws, follows the Nature and IEEE figure rules, keeps every symbol consistent with your paper, reviews its own work before showing it to you, and gives you files you can edit yourself.
+A Claude skill for making the figures of a research paper: method diagrams, the Figure 1 teaser, motivation figures, qualitative comparisons and data charts. It asks about your taste before it draws, follows the figure rules of Nature, IEEE, MICCAI, ICCV and ICDAR, keeps every symbol consistent with your paper, reviews its own work before showing it to you, and gives you files you can edit yourself.
 
-Its style advice comes from a library of 1,773 published medical-AI figures from Nature-family and IEEE journals. Each figure was reviewed and labelled; 228 were kept as worth learning from.
+Its style advice comes from a library of 1,773 published medical-AI figures from Nature-family and IEEE journals. Each figure was reviewed and labelled; 228 were kept as worth learning from. Since v1.1 it also has one library per conference: 6,219 figures from papers accepted at MICCAI, ICCV and ICDAR (1,756 kept), so a figure for one of these venues follows what that venue's own papers do well (section 1b).
 
 This guide covers what the skill is good and bad at (section 2), fifteen concrete use cases with what to give and what you get (section 3), installation in Claude (app, web and Claude Code), how a session runs, and how to refine a result. It replaces two earlier skills, `paper-figures-share` and `paper-method-figure`.
 
@@ -17,7 +17,7 @@ The method figure is the first thing a reviewer looks at, and often the last thi
 - **Your figure describes a model your code no longer runs.** A module that was removed, operations in the wrong order, a frozen encoder drawn as trainable. When the paper leaves a detail open, the skill asks for the codebase, takes the value from it and records the file and line. Without code or an answer, it leaves the detail out rather than guess.
 - **You have tried to fix an AI-generated figure image.** Arrows that point nowhere, flows that loop back on themselves, misspelt labels, and every fix breaking something else. Here the figure is shapes and real text, not pixels: a lint checks for overlapping text, lines through labels, hidden arrowheads and slanted arrows, and a wrong label is a one-line change.
 - **Your figures look like they came from different papers.** One palette, one font and one arrow style across every figure.
-- **You submit to Nature-family or IEEE venues** and do not want to look up column widths and minimum font sizes again.
+- **You submit to Nature-family or IEEE journals, or to MICCAI, ICCV or ICDAR,** and do not want to look up column widths and minimum font sizes again.
 - **You work on medical or clinical AI**, where figures also need participant flows with counts, patient-level splits and properly licensed images.
 
 It is not the right tool if you want a finished figure without describing your paper: it asks about your method and your preferences first, because a few questions up front cost less than a redraw (section 2).
@@ -37,8 +37,8 @@ Details in section 5.
 | `.claude-plugin/` | Makes the repository a Claude Code plugin and marketplace |
 | `tools/package_skill.py` | Validates the skill and packs it as `dist/paper-figures.skill` |
 | `demo/` | An infographic and a method figure about this skill, built with the skill itself (section 4) |
-| `data/` | The review labels of all 1,773 figures, without the images (`data/README.md`) |
-| `figure_collector_kit/` | The scripts that collected, reviewed and summarised the library |
+| `data/` | The review labels of all 1,773 journal figures and of the 6,219 conference figures (`data/venue_library/`), without images or captions (`data/README.md`) |
+| `figure_collector_kit/` | The scripts that collected, reviewed and summarised the libraries (`collect_arxiv_venue.py`, `extract_pdf_figures.py`, `make_review_sheets.py`, `build_venue_library.py` for the venues) |
 | `docs/` | The library reports and the roadmap with the decisions taken (`ROADMAP.vi.md`, in Vietnamese) |
 | `CONTRIBUTING.md` | How to add a venue, a theme, an example or a rule |
 
@@ -105,6 +105,42 @@ In the general library alone, Nature flagship figures were kept at 28%. The 16% 
 - **Who labelled.** AI reviewers looked at contact sheets of 8 figures. Each part was reviewed once, by one of several parallel reviewers, and no person has checked the labels yet. Strictness may differ between reviewers.
 - **What a keep rate means.** It tells you which styles published authors use well, not what a reader prefers.
 - **What it covers.** Medical AI only, in English-language open-access journals.
+
+### 1b. The venue libraries: MICCAI, ICCV, ICDAR (v1.1)
+
+A second library, built the same way but with the lessons of the first (section 2, weaknesses): 6,219 figures from 1193 papers accepted at three conferences, taken from the authors' arXiv versions, each reviewed for keep or drop, kind, design, layout and colour, with a second independent reviewer on about 10% to measure agreement. 1,756 were kept. Every rate carries its sample size and a 95% interval, and the skill states a choice as a rule only when it rests on at least 20 figures.
+
+| Venue | Papers | Years | Figures reviewed | Kept (95% CI) | Agreement between two reviewers |
+| --- | --- | --- | --- | --- | --- |
+| MICCAI | 589 | 2023, 2024, 2025 | 1,959 | 623 (32%, CI 30–34) | κ 0.674 on keep, κ 0.896 on kind (n 194) |
+| ICCV | 396 | 2021, 2023, 2025 | 3,121 | 792 (25%, CI 24–27) | κ 0.623 on keep, κ 0.929 on kind (n 307) |
+| ICDAR | 208 | 2017, 2019, 2021, 2023, 2024, 2025 | 1,139 | 341 (30%, CI 27–33) | κ 0.652 on keep, κ 0.903 on kind (n 113) |
+
+Kept figures per kind of figure (the target was 50; ✓ where reached):
+
+| Kind | MICCAI | ICCV | ICDAR |
+| --- | --- | --- | --- |
+| teaser | 34 of 41 | 138 of 221 ✓ | 19 of 39 |
+| motivation | 92 of 143 ✓ | 109 of 170 ✓ | 38 of 58 |
+| method | 224 of 500 ✓ | 253 of 516 ✓ | 116 of 245 ✓ |
+| architecture | 56 of 159 ✓ | 49 of 121 | 31 of 93 |
+| qualitative | 110 of 590 ✓ | 146 of 1295 ✓ | 62 of 322 ✓ |
+| chart | 73 of 405 ✓ | 67 of 653 ✓ | 22 of 177 |
+| dataset | 32 of 117 | 29 of 138 | 49 of 193 |
+| diagram | 406 of 843 ✓ | 549 of 1028 ✓ | 204 of 435 ✓ |
+
+Where a kind has fewer than 50 kept figures, the venue simply publishes few of them (MICCAI papers rarely have a teaser; dataset figures are rare everywhere), or arXiv holds too few of the venue's papers (ICDAR: every main-conference paper on arXiv that says it was accepted at ICDAR 2017–2025 was used, plus workshop papers). The skill then says so and shows cards pooled over all diagram kinds of that venue, or over all three venues.
+
+What changed in the method, compared with the first library:
+
+- **Rates with intervals, and a minimum sample** (n ≥ 20) before anything becomes a rule.
+- **Agreement measured**: a second reviewer labelled about 10% of every venue blind. Agreement on the kind of figure is high (κ about 0.9); on keep or drop it is moderate (κ about 0.6–0.7), so a keep rate is one careful opinion, not a fact.
+- **Two separate judgements**: polish (`craft`, 1–5) and whether the figure teaches a reusable pattern (`teaches`).
+- **Measured, not guessed**: printed text size, width and colour count are read from the PDFs. Typical printed text inside kept figures: MICCAI 5.9 pt, ICCV 7.0 pt, ICDAR 7.1 pt. Many accepted figures print text below 6 pt; the skill still builds to the venue's rule.
+- **One source of truth**: `venue_stats.json`, from which `REPORT.md`, the skill's `references/venue-findings.md` and these tables are generated.
+- **No images and no captions leave your computer**: the repository holds labels, measurements and arXiv links only (`data/venue_library/`).
+
+Ask the skill for a figure for one of these venues and it uses that venue's own findings: `python scripts/style_library.py venue --venue miccai --category method`. For any other venue it uses the closest family's rules and the pooled findings, and says so.
 
 ## 2. Strengths and weaknesses
 
@@ -648,7 +684,18 @@ python style_library.py show F0010 C0439 --images DIR               # one figure
 | Panel labels | **a**, **b**: 8 pt bold lower case | no rule; (a), (b) is usual |
 | Also | no coloured text, gridlines, drop shadows or decorative icons | readable in greyscale; colour and shape together |
 
-These were checked against the official guides on 17 December 2026. Your own choice wins over the venue; the skill tells you the cost once. Always check the guide of your exact journal.
+Conferences (checked 21 December 2026; details and sources in `references/venue-specs.md`):
+
+| | MICCAI, ICDAR (Springer LNCS) | ICCV (CVF) |
+| --- | --- | --- |
+| Width | 12.2 cm text width (4.8 in); about 2.35 in for a half-width figure | 3.281 in (1 column), 6.875 in (2 columns) |
+| Text size | at least 6 pt in print (the skill builds 7 pt) | close to the 10 pt body text; at least 6 pt (the skill builds 8 pt) |
+| Also | printed in greyscale: readable without colour; line art at 800 dpi | colour fine; vector PDF |
+| Learned from | 1,959 MICCAI and 1,139 ICDAR figures (section 1b) | 3,121 ICCV figures (section 1b) |
+
+Any other venue: the skill uses the closest family (LNCS → MICCAI; CVPR, WACV → ICCV; ISBI → IEEE; NeurIPS, ICLR, ICML → generic with their column widths) and the pooled findings, and tells you so.
+
+The journal rules were checked against the official guides on 17 December 2026. Your own choice wins over the venue; the skill tells you the cost once. Always check the guide of your exact journal.
 
 ---
 
@@ -726,13 +773,14 @@ Full notices are in `THIRD_PARTY.md` inside the skill.
 **Licences**
 
 - The code, the skill's text and the review labels in `data/` are MIT (`LICENSE`).
-- This repository contains **no figure from any paper**. The 1,773 figures were looked at, not copied. The labels describe them in our own words and name each article with its link.
+- This repository contains **no figure from any paper**, and no caption. The 1,773 journal figures and the 6,219 conference figures were looked at, not copied. The labels describe them in our own words and name each article with its link.
 - Figures you download with `figure_collector_kit/` stay under their own licence, mostly CC BY. Credit them as the licence asks, and check the caption: a CC BY article can contain an image that is "reproduced from" a source under a different licence.
 
 **Trademarks**
 
 - Nature, Scientific Reports and npj are trademarks of Springer Nature.
 - IEEE is a trademark of the Institute of Electrical and Electronics Engineers.
+- MICCAI, ICCV and ICDAR are the names of their conferences and organising societies; this project is not affiliated with them.
 - NEJM, The Lancet and JAMA are trademarks of their owners.
 - Claude is a trademark of Anthropic.
 

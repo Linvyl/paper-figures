@@ -24,6 +24,12 @@ The codes in `assets/library/kept_figures.csv` and `stats.json`, and the rubric 
 
 `lesson`: one short phrase on what is worth learning (for keep), e.g. "chevron stages with soft pastel fills", "legend of symbol glyphs under the diagram".
 
+### Venue collections (MICCAI, ICCV, ICDAR): two more judgements
+
+- `craft`: 1 to 5, visual polish only: alignment, spacing, typography, colour harmony, line quality.
+- `teaches`: true when the figure shows a pattern a designer could reuse, even if its polish is ordinary.
+- `off_topic` there also covers crops that went wrong (a table fragment, a crop mixed with body text).
+
 ## 2. Figure type (`type`, `type_secondary`)
 
 - M Method
@@ -42,6 +48,7 @@ The codes in `assets/library/kept_figures.csv` and `stats.json`, and the rubric 
   - `C.teaser` Figure 1 concept / graphical abstract / big-picture story
   - `C.motivation` the problem or gap illustrated
   - `C.taxonomy` conceptual map, review framework, categories
+  - `C.comparison` our approach set against prior approaches side by side (a paradigm comparison, not results; venue collections)
 - Q Qualitative
   - `Q.comparison` image grid of methods vs baselines
   - `Q.examples` example outputs or cases
@@ -81,6 +88,8 @@ The codes in `assets/library/kept_figures.csv` and `stats.json`, and the rubric 
 - image (image-led)
   - `image.medical` medical images (CT, MRI, WSI, endoscopy) dominate
   - `image.photo` real photographs dominate
+  - `image.natural` natural images or video frames from datasets dominate (venue collections)
+  - `image.document` scanned pages, handwriting, forms, tables or text lines dominate (venue collections)
 - `hybrid` illustration + schematic + charts combined in one figure
 
 ## 4. Layout (`layout`, plus optional `layout_secondary`)
@@ -135,6 +144,8 @@ The codes in `assets/library/kept_figures.csv` and `stats.json`, and the rubric 
   - `cmap.diverging` two-sided colormap (RdBu)
 - imagery
   - `imagery.histology` colour comes mainly from H&E / stained slides
+  - `imagery.natural` colour comes mainly from natural photographs (venue collections)
+  - `imagery.document` colour comes mainly from document scans: paper white, ink (venue collections)
   - `imagery.radiology` colour comes mainly from grey CT/MRI/X-ray
 
 `temperature`: `warm`, `cool` or `balanced`.

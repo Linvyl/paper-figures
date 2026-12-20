@@ -123,10 +123,13 @@ def _draw_note(ax, rows: Sequence[tuple[str, str]], width_in: float, fontsize: f
 
 
 def apply_venue(name: str) -> dict:
-    """Fit the chart text, font and widths to a venue in venues.json (nature, ieee, generic). Call after apply_paper_style().
+    """Fit the chart text, font and widths to a venue in venues.json (nature, ieee, miccai, icdar, iccv, generic).
+    Call after apply_paper_style().
 
     Nature: Arial/Helvetica, text 5-7 pt (6.5 pt body, 6 pt ticks), no background grid, widths 89/183 mm.
     IEEE: sans-serif from IEEE's list, text about 9-10 pt, widths 3.5/7.16 in.
+    MICCAI, ICDAR (LNCS): one column, at most 4.8 in wide ("column" and "text" are both 4.8 in), text at least 6 pt.
+    ICCV (CVF): 3.281 in column, 6.875 in full width; text sizes from what published papers print.
     The user's own choice of size or font still wins; say the cost once when it breaks the venue's rule.
     """
     import json
@@ -134,7 +137,7 @@ def apply_venue(name: str) -> dict:
     v = json.loads((Path(__file__).parent / "venues.json").read_text())[name]
     lo, hi, t = v.get("min_pt") or 6, v.get("max_pt") or 99, v.get("target_pt") or 7
     small = max(lo, min(hi, t - 0.5)); big = max(lo, min(hi, t + 0.5))
-    sans = [f for f in v.get("fonts", []) if f not in ("Times New Roman", "Cambria", "Symbol")] or ["Arial"]
+    sans = [f for f in v.get("fonts", []) if f not in ("Times New Roman", "Cambria", "Symbol", "Computer Modern")] or ["Arial"]
     mpl.rcParams.update({
         "font.family": "sans-serif", "font.sans-serif": sans + ["Arial", "Helvetica", "DejaVu Sans"],
         "mathtext.fontset": "dejavusans",

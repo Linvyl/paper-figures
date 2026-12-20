@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.0 (2026-12-21)
+
+- **Three venue branches: MICCAI, ICCV, ICDAR.** Rules in `venues.json` and `venue-specs.md` (Springer LNCS for MICCAI and ICDAR, CVF for ICCV), with sources and the date checked.
+- **Venue libraries:** 6,219 figures from 1,193 accepted papers (arXiv versions) reviewed, 1,756 kept; every rate with its n and 95% interval, a second reviewer on about 10% (kappa reported), printed text size measured from the PDFs. `references/venue-findings.md`, `assets/library/venue_figures.csv`, `assets/library/venue_stats.json`.
+- **`style_library.py venue`:** rules, keep rates, measured text sizes, top styles, style cards and best examples for one venue and one kind of figure; falls back to pooled findings when a kind has fewer than 20 kept figures.
+- **Intake:** round 1 now offers the kind of figure and the venue as choices; a venue not in the list gets the closest family's rules and the pooled findings.
+- **Lint:** warns when a figure is wider than the venue's widest figure.
+- **Collector kit:** `collect_arxiv_venue.py`, `extract_pdf_figures.py`, `make_review_sheets.py`, `build_venue_library.py`.
+
 ## v1.0.0 (2026-12-17)
 
 First public release. Replaces the earlier `paper-figures-share` and `paper-method-figure` skills.

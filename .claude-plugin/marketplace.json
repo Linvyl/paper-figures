@@ -6,7 +6,7 @@
     {
       "name": "paper-figures",
       "source": "./",
-      "description": "Publication-quality figures for research papers, following Nature and IEEE rules."
+      "description": "Publication-quality figures for research papers, following Nature, IEEE, MICCAI, ICCV and ICDAR rules."
     }
   ]
 }

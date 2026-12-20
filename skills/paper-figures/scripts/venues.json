@@ -2,39 +2,228 @@
   "_about": "Figure specifications per venue, read by lint_figure.py (--venue), build.py (--venue) and research_figures.apply_venue(). Sizes are in pt at final print size, widths in inches. Every value has its source; check the target journal's own guide, which wins over this file.",
   "nature": {
     "label": "Nature portfolio (Nature, Nature Medicine, Nature Biomedical Engineering, Nature Communications, npj ...)",
-    "widths_in": {"column": 3.504, "double": 7.205},
-    "widths_mm": {"column": 89, "double": 183},
-    "fonts": ["Arial", "Helvetica"],
-    "min_pt": 5, "max_pt": 7, "target_pt": 6.5,
-    "panel_tag": {"style": "a", "bold": true, "pt": 8},
-    "avoid": ["coloured text (use a key instead)", "background gridlines", "drop shadows", "superfluous icons and decorative elements"],
+    "widths_in": {
+      "column": 3.504,
+      "double": 7.205
+    },
+    "widths_mm": {
+      "column": 89,
+      "double": 183
+    },
+    "fonts": [
+      "Arial",
+      "Helvetica"
+    ],
+    "min_pt": 5,
+    "max_pt": 7,
+    "target_pt": 6.5,
+    "panel_tag": {
+      "style": "a",
+      "bold": true,
+      "pt": 8
+    },
+    "avoid": [
+      "coloured text (use a key instead)",
+      "background gridlines",
+      "drop shadows",
+      "superfluous icons and decorative elements"
+    ],
     "notes": "Text 5-7 pt at final size; panel labels 8 pt bold upright lower case. A 1.5-column width is not given in the current guide.",
-    "sources": ["https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/",
-                "https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/"],
+    "sources": [
+      "https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/",
+      "https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/"
+    ],
     "checked": "2026-12-17"
   },
   "ieee": {
     "label": "IEEE journals and transactions",
-    "widths_in": {"column": 3.5, "double": 7.16},
-    "widths_mm": {"column": 88.9, "double": 182},
-    "max_size_in": [7.16, 8.8],
-    "fonts": ["Helvetica", "Times New Roman", "Arial", "Cambria", "Symbol"],
-    "min_pt": 9, "max_pt": 10, "target_pt": 9,
-    "panel_tag": {"style": "(a)", "bold": false, "pt": null, "note": "IEEE sets no rule for panel labels; (a), (b) is common practice. Ask the user."},
-    "raster_dpi": {"colour_or_gray": 300, "line_art": 600},
-    "avoid": ["meaning carried by colour alone (use colour and shape)"],
+    "widths_in": {
+      "column": 3.5,
+      "double": 7.16
+    },
+    "widths_mm": {
+      "column": 88.9,
+      "double": 182
+    },
+    "max_size_in": [
+      7.16,
+      8.8
+    ],
+    "fonts": [
+      "Helvetica",
+      "Times New Roman",
+      "Arial",
+      "Cambria",
+      "Symbol"
+    ],
+    "min_pt": 9,
+    "max_pt": 10,
+    "target_pt": 9,
+    "panel_tag": {
+      "style": "(a)",
+      "bold": false,
+      "pt": null,
+      "note": "IEEE sets no rule for panel labels; (a), (b) is common practice. Ask the user."
+    },
+    "raster_dpi": {
+      "colour_or_gray": 300,
+      "line_art": 600
+    },
+    "avoid": [
+      "meaning carried by colour alone (use colour and shape)"
+    ],
     "notes": "Type should appear approximately 9-10 pt at full size. Check that the figure reads correctly from a greyscale printout.",
-    "sources": ["https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/",
-                "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/file-formatting/",
-                "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/resolution-and-size/"],
+    "sources": [
+      "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/",
+      "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/file-formatting/",
+      "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/resolution-and-size/"
+    ],
     "checked": "2026-12-17"
+  },
+  "miccai": {
+    "label": "MICCAI (Springer LNCS proceedings, one-column)",
+    "widths_in": {
+      "column": 4.8,
+      "double": 4.8,
+      "half": 2.35
+    },
+    "widths_mm": {
+      "column": 122,
+      "double": 122
+    },
+    "fonts": [
+      "Helvetica",
+      "Arial",
+      "Computer Modern"
+    ],
+    "min_pt": 6,
+    "max_pt": null,
+    "target_pt": 7,
+    "panel_tag": {
+      "style": "(a)",
+      "bold": false,
+      "pt": null,
+      "note": "LNCS sets no rule; (a), (b) under or beside the panel is the common practice in MICCAI papers."
+    },
+    "raster_dpi": {
+      "colour_or_gray": 300,
+      "line_art": 800
+    },
+    "grayscale": true,
+    "avoid": [
+      "lettering smaller than 6 pt (about 2 mm) after scaling",
+      "meaning carried by colour alone: the printed volume is black and white",
+      "very thin lines (keep line widths constant and visible)",
+      "wrap figures (MICCAI: desk rejection for layout tricks)",
+      "tables pasted as images"
+    ],
+    "notes": "One-column LNCS: text block 12.2 x 19.3 cm, so every figure is at most 4.8 in wide. Captions 9 pt below the figure. Lettering not smaller than 6 pt (~2 mm) after scaling, no maximum. Figures must stay legible in black and white. Line art at least 800 dpi (1200 preferred); vector preferred; alt text required. MICCAI: 8 pages + up to 2 of references; do not shrink spacing.",
+    "sources": [
+      "https://resource-cms.springernature.com/springer-cms/rest/v1/content/19242230/data/v17",
+      "https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines",
+      "https://conferences.miccai.org/2026/en/PAPER-SUBMISSION-GUIDELINES.html"
+    ],
+    "checked": "2026-12-21"
+  },
+  "icdar": {
+    "label": "ICDAR (Springer LNCS proceedings, one-column)",
+    "widths_in": {
+      "column": 4.8,
+      "double": 4.8,
+      "half": 2.35
+    },
+    "widths_mm": {
+      "column": 122,
+      "double": 122
+    },
+    "fonts": [
+      "Helvetica",
+      "Arial",
+      "Computer Modern"
+    ],
+    "min_pt": 6,
+    "max_pt": null,
+    "target_pt": 7,
+    "panel_tag": {
+      "style": "(a)",
+      "bold": false,
+      "pt": null,
+      "note": "LNCS sets no rule; (a), (b) under or beside the panel is the common practice in MICCAI papers."
+    },
+    "raster_dpi": {
+      "colour_or_gray": 300,
+      "line_art": 800
+    },
+    "grayscale": true,
+    "avoid": [
+      "lettering smaller than 6 pt (about 2 mm) after scaling",
+      "meaning carried by colour alone: the printed volume is black and white",
+      "very thin lines (keep line widths constant and visible)",
+      "tables pasted as images"
+    ],
+    "notes": "One-column LNCS, same figure rules as MICCAI: at most 4.8 in wide, captions 9 pt below, lettering not smaller than 6 pt after scaling, legible in black and white, line art 800 dpi or vector. ICDAR: up to 15 pages excluding references.",
+    "sources": [
+      "https://resource-cms.springernature.com/springer-cms/rest/v1/content/19242230/data/v17",
+      "https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines",
+      "https://sites.google.com/view/icdar/submission"
+    ],
+    "checked": "2026-12-21"
+  },
+  "iccv": {
+    "label": "ICCV (and CVPR, WACV: CVF two-column format)",
+    "widths_in": {
+      "column": 3.281,
+      "double": 6.875
+    },
+    "widths_mm": {
+      "column": 83.3,
+      "double": 174.6
+    },
+    "fonts": [
+      "Helvetica",
+      "Arial",
+      "Times New Roman"
+    ],
+    "min_pt": 6,
+    "max_pt": null,
+    "target_pt": 8,
+    "panel_tag": {
+      "style": "(a)",
+      "bold": false,
+      "pt": null,
+      "note": "Subfigure labels (a), (b); subcaptions 8 pt."
+    },
+    "grayscale": false,
+    "avoid": [
+      "meaning carried by colour alone (add a second feature: shape, line style, label)",
+      "lines too thin to print",
+      "figures not centred"
+    ],
+    "notes": "Two columns of 3 1/4 in (LaTeX 3.281 in) with 5/16 in gap; full width 6.875 in. The guide asks to resize fonts in figures to match the body text (Times 10 pt), gives no minimum, and asks for line widths that render in print. Captions 9 pt, subcaptions 8 pt. Do not rely on colour alone. 8 pages + references.",
+    "sources": [
+      "https://iccv.thecvf.com/Conferences/2025/AuthorGuidelines",
+      "https://github.com/cvpr-org/author-kit"
+    ],
+    "checked": "2026-12-21"
   },
   "generic": {
     "label": "No venue chosen yet: legibility defaults",
-    "widths_in": {"column": 3.5, "double": 7.0},
-    "fonts": ["Arial", "Helvetica"],
-    "min_pt": 6, "max_pt": null, "target_pt": 7,
-    "panel_tag": {"style": "a", "bold": true, "pt": null},
+    "widths_in": {
+      "column": 3.5,
+      "double": 7.0
+    },
+    "fonts": [
+      "Arial",
+      "Helvetica"
+    ],
+    "min_pt": 6,
+    "max_pt": null,
+    "target_pt": 7,
+    "panel_tag": {
+      "style": "a",
+      "bold": true,
+      "pt": null
+    },
     "notes": "Used until the user names a venue. Text below about 6 pt is not readable in print.",
     "sources": [],
     "checked": "2026-12-17"

@@ -24,3 +24,23 @@ Only open-access articles with a CC BY or CC0 licence are collected, through the
 The search step was checked against the live service. The image download step could not be run where the script was written, so check the last lines it prints: they say how many figures each download route delivered. If the count is zero, send that output back.
 
 To let Claude learn from the result, share the `survey/` folder and `metadata.csv`, plus a sample of the images (or connect the folder to the conversation).
+
+## Venue libraries: MICCAI, ICCV, ICDAR (from arXiv versions)
+
+Conference papers are not open access at the publisher, so these libraries are built from the authors' arXiv versions.
+Only export.arxiv.org is contacted, one request every 3.5 s; Springer, IEEE Xplore and the CVF site are never contacted.
+PDFs and crops stay on your computer; only labels, measurements and arXiv links go into the skill.
+
+```bash
+python collect_arxiv_venue.py --venue miccai --out venue_library/miccai --papers 240   # search, sample evenly by year, download
+python extract_pdf_figures.py venue_library/miccai          # crop every captioned figure, measure printed text size, colours
+python make_review_sheets.py venue_library/miccai --calib 0.1   # 12 figures per sheet; 10% again for a second reviewer
+# review: each reviewer reads venue_library/review/REVIEWER_BRIEF.md and TAXONOMY.md and writes review/labels_*.jsonl
+#         (calibration sheets go to a different reviewer, written to review/calib_labels_*.jsonl)
+python build_venue_library.py venue_library --skill ../skills/paper-figures   # stats, REPORT.md, venue-findings.md
+```
+
+The review is two-stage: an automatic triage (blank or tiny crops) and then a reviewer per sheet. Every rate is
+reported with its n and a 95% Wilson interval, and the skill states a choice as a rule only when n ≥ 20.
+`REPORT.md` and the skill's `references/venue-findings.md` are generated from `venue_stats.json`; edit the code or the
+notes file (`venue_library/FINDINGS_NOTES.md`), not the output.

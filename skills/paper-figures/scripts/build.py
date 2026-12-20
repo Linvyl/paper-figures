@@ -1,5 +1,5 @@
 """Build a diagram script and export everything needed for a paper.
-Usage: python build.py FIGURE_SCRIPT OUT_DIR [--width-in 5.5] [--venue nature|ieee] [--profile figure_profile.json]
+Usage: python build.py FIGURE_SCRIPT OUT_DIR [--width-in 5.5] [--venue nature|ieee|miccai|icdar|iccv] [--profile figure_profile.json]
                        [--final [--unattended]] [args passed to the figure script...]
 The figure script must write OUT_DIR/figure.pptx and OUT_DIR/figure.drawio (see example_pipeline.py).
 Produces: figure.pdf (vector, cropped to the drawing, lossless images), figure.svg, figure_preview.png (300 dpi),
