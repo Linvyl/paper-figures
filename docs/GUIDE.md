@@ -778,7 +778,7 @@ Full notices are in `THIRD_PARTY.md` inside the skill.
 **Licences**
 
 - The code, the skill's text and the review labels in `data/` are MIT (`LICENSE`).
-- This repository contains **no figure from any paper**, and no caption. The 1,773 journal figures and the 6,219 conference figures were looked at, not copied. The labels describe them in our own words and name each article with its link.
+- The libraries contain **no figure from any paper**, and no caption. The one exception is the walkthrough demo (`demo/walkthrough/`), which shows Fig. 2 and X-ray images of CF-Seg (Mehta et al., MICCAI 2025, arXiv:2506.16213) under that paper's CC BY 4.0 licence, credited in `demo/walkthrough/README.md`; they are not covered by this repository's MIT licence. The 1,773 journal figures and the 6,219 conference figures were looked at, not copied. The labels describe them in our own words and name each article with its link.
 - Figures you download with `figure_collector_kit/` stay under their own licence, mostly CC BY. Credit them as the licence asks, and check the caption: a CC BY article can contain an image that is "reproduced from" a source under a different licence.
 
 **Trademarks**

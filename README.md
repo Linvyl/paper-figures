@@ -4,9 +4,9 @@
 
 **A Claude skill that makes the figures of your research paper with you, not for you.** Method and architecture diagrams, Figure 1 teasers, motivation figures, qualitative comparisons and result charts. It asks about your taste first, follows your venue's rules, checks every label against your paper and your code, reviews its own work, and hands you files you can edit.
 
-![A method figure made with the skill: how a session runs](demo/method/build/figure_preview.png)
+![Before and after: the method figure of a MICCAI 2025 paper, rebuilt with the skill](demo/walkthrough/steps/before_after.png)
 
-<sub>Made with the skill, about the skill: how a session runs, with the "ask first" step opened in a zoomed inset. Nature double column (7.2 in), Arial 5.7–7 pt, lint clean. Editable files: [`.pptx`](demo/method/build/figure.pptx), [`.drawio`](demo/method/build/figure.drawio).</sub>
+<sub>A real MICCAI 2025 paper, CF-Seg ([Mehta et al., arXiv:2506.16213](https://arxiv.org/abs/2506.16213), CC BY 4.0), rebuilt with the skill from the paper and the authors' own Fig. 2: their colours kept, the three steps of counterfactual inference and the evidence of the paper's Fig. 1 added, sized for MICCAI (4.8 in, text at least 6 pt, readable in greyscale). Editable: [`.pptx`](demo/walkthrough/build/figure.pptx), [`.drawio`](demo/walkthrough/build/figure.drawio). [How it was made, step by step ↓](#how-a-session-runs-step-by-step)</sub>
 
 ## Why use it
 
@@ -17,29 +17,37 @@
 - **Files you can edit.** Diagrams come as native shapes in `.pptx` and `.drawio`, plus a vector PDF. Charts come as a Matplotlib script that reads your result files.
 - **It checks its own work before you see it.** Three rounds: correct, readable (lint plus a greyscale check), and what you asked for.
 
-## What it makes
+## How a session runs, step by step
 
-One starting template per kind of figure. The skill adapts it to your paper, your palette and your venue. The grey boxes and placeholders here are filled with your content.
+The same session as the figure above, on the real paper. We played the authors, so the request, the answers and the picks are ours. The screens are drawn to show the conversation, and every number, colour, lint line and file on them comes from a real run of the skill's tools ([walkthrough files](demo/walkthrough/)).
 
-| | |
-| --- | --- |
-| ![Figure 1 teaser](docs/gallery/teaser.png) **Figure 1 teaser:** input, method, what it enables, and the headline result | ![Motivation figure](docs/gallery/motivation.png) **Motivation:** where the existing approach fails and what replaces it |
-| ![Method figure in two panels](docs/gallery/method.png) **Method or architecture:** inputs, encoder, fusion, head; data flow and training-only paths | ![Qualitative comparison](docs/gallery/qualitative.png) **Qualitative comparison:** cases × methods, the proposed column marked, the same region boxed in every column |
-| ![Participant flow](docs/gallery/participant_flow.png) **Participant flow:** counts at each step and a patient-level split with an external cohort | ![Video method](docs/gallery/video_method.png) **Video or time-series method:** a nested timeline that zooms from step to sub-steps |
+**1. You ask, and attach what you have.** The paper, and your current figure if there is one. Code is optional.
 
-**Result charts**, built from your result files with the features that separate kept charts from dropped ones (direct labels, your method highlighted, light axes):
+![Step 1](demo/walkthrough/steps/step1_ask.png)
 
-![Chart styles](skills/paper-figures/assets/chart_visual_examples.png)
+**2. Round 1: at most four questions, with choices.** Kind of figure, what it can read, your look, venue and images. What you already said is confirmed, not asked again.
 
-**Infographics with charts inside**, made with the skill, about how the skill was made:
+![Step 2](demo/walkthrough/steps/step2_questions.png)
 
-![Infographic: how the skill was made](demo/infographic/build/figure_preview.png)
+**3. It reads your inputs before it plans.** Colours from your figure, the venue's rules and what 500 MICCAI method figures show, and a notation table: every label with its source in the paper.
 
-## You choose, from real options
+![Step 3](demo/walkthrough/steps/step3_reads.png)
 
-Round 2 shows layouts and palettes side by side, each with how often that style was kept in published figures. You pick, or mix ("layout 2 with palette A").
+**4. Round 2: real options.** Layouts first, then colours, each with how often that style was kept in the venue's papers. You pick or mix.
 
-![Options sheet: four layouts and three palettes](demo/method/options_round2.png)
+![Step 4](demo/walkthrough/steps/step4_options.png)
+
+**5. The plan, then it waits for your yes.** Nothing is drawn before you approve.
+
+![Step 5](demo/walkthrough/steps/step5_plan.png)
+
+**6. It builds, then reviews its own work.** Labels against the notation table, the lint at the venue's sizes, a greyscale check, and your criteria. Here the review caught 5 lint findings in draft 1 and red and green masks that turn into the same grey.
+
+![Step 6](demo/walkthrough/steps/step6_review.png)
+
+**7. You get the figure and the files to change it yourself.** Then ask for changes, one at a time.
+
+![Step 7](demo/walkthrough/steps/step7_result.png)
 
 ## Learned from published figures, per venue
 
@@ -83,10 +91,11 @@ The skill asks what kind of figure and which venue, shows options, states its pl
 
 | | |
 | --- | --- |
+| [demo/](demo/) | The walkthrough above, plus an infographic and a method figure made with the skill about itself |
 | [docs/GUIDE.md](docs/GUIDE.md) | The full guide: library report, strengths and weaknesses with evidence, 15 use cases, input and output, refining, venues, themes, medical papers, troubleshooting |
 | [skills/paper-figures/](skills/paper-figures/) | The skill: `SKILL.md`, `references/`, `scripts/`, `assets/` |
 | [data/](data/README.md) | Review labels of all 7,992 figures, without images or captions |
 | [figure_collector_kit/](figure_collector_kit/) | The scripts that collected and reviewed the libraries |
 | [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md) | Versions; how to add a venue, a theme or an example |
 
-This repository contains **no figure and no caption from any paper**. The figures were reviewed, not copied: the labels describe them in our own words and link each paper. Code, skill text and labels are MIT ([LICENSE](LICENSE)). Third-party credits are in [`skills/paper-figures/THIRD_PARTY.md`](skills/paper-figures/THIRD_PARTY.md) and in the [guide, section 16](docs/GUIDE.md#16-credits-licences-and-disclaimer).
+The libraries contain **no figure and no caption from any paper**: the figures were reviewed, not copied, and the labels describe them in our own words and link each paper. The one exception is the walkthrough demo, which shows CF-Seg's Fig. 2 and X-rays from that paper under its CC BY 4.0 licence, with full credit in [demo/walkthrough/README.md](demo/walkthrough/README.md). Code, skill text and labels are MIT ([LICENSE](LICENSE)). Third-party credits are in [`skills/paper-figures/THIRD_PARTY.md`](skills/paper-figures/THIRD_PARTY.md) and in the [guide, section 16](docs/GUIDE.md#16-credits-licences-and-disclaimer).
