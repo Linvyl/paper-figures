@@ -1,0 +1,1 @@
+lint: 37 text items, sizes 6.0-8.0 pt, width 4.80 in; 0 finding(s)

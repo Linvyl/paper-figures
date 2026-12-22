@@ -1,0 +1,3 @@
+A: lint: 14 labels, 39 shapes, 0 arrows checked; 0 finding(s)
+B: lint: 13 labels, 37 shapes, 0 arrows checked; 0 finding(s)
+C: lint: 18 labels, 38 shapes, 0 arrows checked; 0 finding(s)

@@ -4,9 +4,9 @@
 
 **A Claude skill that makes the figures of your research paper with you, not for you.** Method and architecture diagrams, Figure 1 teasers, motivation figures, qualitative comparisons and result charts. It asks about your taste first, follows your venue's rules, checks every label against your paper and your code, reviews its own work, and hands you files you can edit.
 
-![Before and after: the method figure of a MICCAI 2025 paper, rebuilt with the skill](demo/walkthrough/steps/before_after.png)
+![Ask, pick, get an editable, venue-ready figure: a teaser for an ICDAR 2025 paper, made with the skill](demo/hero/options/hero_session.png)
 
-<sub>A real MICCAI 2025 paper, CF-Seg ([Mehta et al., arXiv:2506.16213](https://arxiv.org/abs/2506.16213), CC BY 4.0), rebuilt with the skill from the paper and the authors' own Fig. 2: their colours kept, the three steps of counterfactual inference and the evidence of the paper's Fig. 1 added, sized for MICCAI (4.8 in, text at least 6 pt, readable in greyscale). Editable: [`.pptx`](demo/walkthrough/build/figure.pptx), [`.drawio`](demo/walkthrough/build/figure.drawio). [How it was made, step by step ↓](#how-a-session-runs-step-by-step)</sub>
+<sub>A Figure 1 for a real ICDAR 2025 paper, "Segmenting France Across Four Centuries" ([López-Rauhut, Zhou, Aubry, Landrieu, arXiv:2505.24824](https://arxiv.org/abs/2505.24824), CC BY 4.0; maps by IGN), built with the skill from the paper's own maps and numbers: three lint-clean options at ICDAR size, the picked one delivered as [`.pptx`](demo/kinds/teaser/best/figure.pptx) and [`.drawio`](demo/kinds/teaser/best/figure.drawio). We played the authors; not affiliated with them. [Every kind of figure ↓](#every-kind-of-figure-from-real-papers)</sub>
 
 ## Why use it
 
@@ -17,9 +17,19 @@
 - **Files you can edit.** Diagrams come as native shapes in `.pptx` and `.drawio`, plus a vector PDF. Charts come as a Matplotlib script that reads your result files.
 - **It checks its own work before you see it.** Three rounds: correct, readable (lint plus a greyscale check), and what you asked for.
 
+## Every kind of figure, from real papers
+
+Seven papers accepted at MICCAI, ICCV and ICDAR, all CC BY 4.0, one figure of each kind: teaser, study data, qualitative comparison, results chart, architecture, motivation and method. For each of the six new ones, the skill built three different variants, linted them at the venue's size (all clean), and the best one is shown here. Scripts, notation tables, image sources, review logs and the three variants are in [demo/kinds/](demo/kinds/README.md).
+
+![One figure of every kind, made with the skill from seven open-access papers](demo/hero/options/gallery_all_kinds.png)
+
+It starts from your paper, not from a template: every name, number and image in the figure is taken from it, with its section, table or figure recorded.
+
+![From the paper to the figure: what the skill took from the paper](demo/hero/options/paper_to_figure.png)
+
 ## How a session runs, step by step
 
-The same session as the figure above, on the real paper. We played the authors, so the request, the answers and the picks are ours. The screens are drawn to show the conversation, and every number, colour, lint line and file on them comes from a real run of the skill's tools ([walkthrough files](demo/walkthrough/)).
+A full session on a real MICCAI 2025 paper, CF-Seg ([Mehta et al., arXiv:2506.16213](https://arxiv.org/abs/2506.16213), CC BY 4.0), rebuilding its method figure from the paper and the authors' own Fig. 2. We played the authors, so the request, the answers and the picks are ours. The screens are drawn to show the conversation, and every number, colour, lint line and file on them comes from a real run of the skill's tools ([walkthrough files](demo/walkthrough/)).
 
 **1. You ask, and attach what you have.** The paper, and your current figure if there is one. Code is optional.
 
@@ -58,15 +68,17 @@ The same session as the figure above, on the real paper. We played the authors, 
 | ICCV 2021, 2023, 2025 | 396 | 3,121 | 792 |
 | ICDAR 2017–2025 | 208 | 1,139 | 341 |
 
+![Three venues, three sets of rules, one skill](demo/hero/options/three_venues.png)
+
 Ask for a MICCAI method figure and the skill answers from MICCAI's own papers: which styles were kept, how large the printed text really is, and the best examples, with links to arXiv. For example, rounded cards with soft fills are kept most often for architecture figures, and charts are the weakest kind everywhere: only one in six to one in ten is kept. The full findings, the method and the agreement between reviewers are in the [guide, section 1](docs/GUIDE.md#1-what-the-skill-learned-a-short-report).
 
 ## Colour templates from 923 curated palettes
 
 With no reference figure, the skill shows palettes to pick from: 923 popular [Color Hunt](https://colorhunt.co) palettes (of 2,356 collected) that pass figure checks: distinct for colour-blind readers, a dark and a light end, no neon. Then it draws the same draft in three or four of them, so you choose on your own figure, not on swatches.
 
-**One figure, many colour templates:** the CF-Seg figure in the authors' colours and in the top palette of each mood.
+**One figure, many colour templates:** the CF-Seg figure in the authors' colours and in the top palette of each mood ([full-size sheet](demo/palettes/sheets/one_figure_many_palettes.png)).
 
-![One figure, many colour templates](demo/palettes/sheets/one_figure_many_palettes.png)
+![One figure, many colour templates](demo/hero/options/one_figure_many_palettes.png)
 
 **One colour template, many layouts:** the same content and palette in four layouts.
 
@@ -105,11 +117,11 @@ The skill asks what kind of figure and which venue, shows options, states its pl
 
 | | |
 | --- | --- |
-| [demo/](demo/) | The walkthrough above, the colour-template demos ([demo/palettes/](demo/palettes/README.md)), plus an infographic and a method figure made with the skill about itself |
+| [demo/](demo/) | One figure of every kind ([demo/kinds/](demo/kinds/README.md)), the walkthrough above, the colour-template demos ([demo/palettes/](demo/palettes/README.md)), plus an infographic and a method figure made with the skill about itself |
 | [docs/GUIDE.md](docs/GUIDE.md) | The full guide: library report, strengths and weaknesses with evidence, 15 use cases, input and output, refining, venues, themes, medical papers, troubleshooting |
 | [skills/paper-figures/](skills/paper-figures/) | The skill: `SKILL.md`, `references/`, `scripts/`, `assets/` |
 | [data/](data/README.md) | Review labels of all 7,992 figures, without images or captions |
 | [figure_collector_kit/](figure_collector_kit/) | The scripts that collected and reviewed the libraries |
 | [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md) | Versions; how to add a venue, a theme or an example |
 
-The libraries contain **no figure and no caption from any paper**: the figures were reviewed, not copied, and the labels describe them in our own words and link each paper. The one exception is the walkthrough demo, which shows CF-Seg's Fig. 2 and X-rays from that paper under its CC BY 4.0 licence, with full credit in [demo/walkthrough/README.md](demo/walkthrough/README.md). Code, skill text and labels are MIT ([LICENSE](LICENSE)). Third-party credits are in [`skills/paper-figures/THIRD_PARTY.md`](skills/paper-figures/THIRD_PARTY.md) and in the [guide, section 16](docs/GUIDE.md#16-credits-licences-and-disclaimer).
+The libraries contain **no figure and no caption from any paper**: the figures were reviewed, not copied, and the labels describe them in our own words and link each paper. The exceptions are the demos in [demo/walkthrough/](demo/walkthrough/README.md), [demo/kinds/](demo/kinds/README.md) and [demo/hero/](demo/hero/README.md), which reuse images and numbers from seven CC BY 4.0 papers with full credit in each folder. Code, skill text and labels are MIT ([LICENSE](LICENSE)). Third-party credits are in [`skills/paper-figures/THIRD_PARTY.md`](skills/paper-figures/THIRD_PARTY.md) and in the [guide, section 16](docs/GUIDE.md#16-credits-licences-and-disclaimer).

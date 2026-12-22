@@ -1,0 +1,3 @@
+[size] canvas 720 pt wide, printed at 4.8 in: scale 0.480; smallest text 12.5 pt on canvas = 6.0 pt in print
+[size] ok: every label is at least 6 pt in print
+lint: 34 labels, 40 shapes, 8 arrows checked; 0 finding(s)

@@ -6,6 +6,8 @@
 - **Intake:** with no reference, offer palette sheets by mood and show the same draft in three or four palettes.
 - **Demos:** one figure in eight colour templates, and one palette in four layouts (`demo/palettes/`); all 12 variants lint clean at MICCAI size.
 - **Collector kit:** `collect_colorhunt.py`.
+- **One demo per kind of figure** (`demo/kinds/`): teaser, motivation, architecture, qualitative, results chart and study data, each built for a real CC BY 4.0 paper accepted at MICCAI, ICCV or ICDAR, in three linted variants with the best one picked; credits in every folder.
+- **New README images** (`demo/hero/`): the session hero, a gallery of every kind, paper to figure, three venues, one figure in many palettes.
 
 ## v1.1.0 (2026-12-21)
 
