@@ -5,7 +5,7 @@ body:
   - type: dropdown
     id: case
     attributes:
-      label: Use case (README section 3)
+      label: Use case (docs/GUIDE.md, section 3)
       options: [Method figure, Redraw or restyle, Figure 1 teaser, Motivation, Qualitative, Result charts, Clinical charts, Participant flow, Clinical pipeline, Video or time series, Infographic, Minimal fix, Figure check, Consistent family, Other venue or poster]
     validations: {required: true}
   - type: input
