@@ -8,6 +8,11 @@
 - **Collector kit:** `collect_colorhunt.py`.
 - **One demo per kind of figure** (`demo/kinds/`): teaser, motivation, architecture, qualitative, results chart and study data, each built for a real CC BY 4.0 paper accepted at MICCAI, ICCV or ICDAR, in three linted variants with the best one picked; credits in every folder.
 - **New README images** (`demo/hero/`): the session hero, a gallery of every kind, paper to figure, three venues, one figure in many palettes.
+- **Fixes found while building the demos:**
+  - the lint now flags a label sitting half on a filled shape without a frame (a bar, a swatch, an image) and a label hidden under a shape drawn after it;
+  - `check_drawio.py` no longer escapes text twice (`&lt;s&gt;` showed as `&amp;lt;s&amp;gt;` in previews), and reports a shape outside the page instead of failing an assert, so the preview still renders;
+  - `figkit.add("line", pts=...)` without `src` and `dst` no longer crashes the .pptx export;
+  - `themes.apply_to_charts()` keeps the venue's font after `apply_venue()`, unless the theme was built with an explicit `font=`.
 
 ## v1.1.0 (2026-12-21)
 

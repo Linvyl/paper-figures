@@ -15,7 +15,10 @@ assert len(cells)==len(list(t.iter('mxCell')));ne=0
 for c in cells.values():
     s=st(c)
     if c.get('vertex'):
-        x,y,w,h=geo(c); assert x>=0 and y>=0 and x+w<=float(W)+.1 and y+h<=float(H)+.1
+        x,y,w,h=geo(c)
+        if not (x>=-.1 and y>=-.1 and x+w<=float(W)+.1 and y+h<=float(H)+.1):   # report and keep drawing, so the preview shows where
+            print(f"WARNING: {(c.get('value') or s.get('image','')[:0] or c.get('id'))[:40]!r} lies outside the page "
+                  f"({x:.0f},{y:.0f},{w:.0f}x{h:.0f} on {float(W):.0f}x{float(H):.0f}); move it inside or enlarge the canvas", file=sys.stderr)
         if 'group' in s: continue
         n0=len(o)
         F,L=s.get('fillColor','none'),s.get('strokeColor','none'); d='stroke-dasharray="4 3"' if s.get('dashed') else ''
@@ -40,7 +43,7 @@ for c in cells.values():
                     elif k: S[k[2]]=0 if k[1] else 1
                     elif p:
                         dy=.2*z if S['sub'] else -.35*z if S['sup'] else 0
-                        q+=f'<tspan{fam} font-weight="{"bold" if S["b"] else "normal"}" font-style="{"italic" if S["i"] else "normal"}" font-size="{z*.7 if dy else z}" baseline-shift="{-dy}">{html.escape(p)}</tspan>'
+                        q+=f'<tspan{fam} font-weight="{"bold" if S["b"] else "normal"}" font-style="{"italic" if S["i"] else "normal"}" font-size="{z*.7 if dy else z}" baseline-shift="{-dy}">{html.escape(html.unescape(p))}</tspan>'
                 o.append(f'<text xml:space="preserve" x="{X}" y="{y0+j*z*1.2+z*.93}" fill="{s["fontColor"]}" font-family="{dict(Calibri="Carlito").get(s["fontFamily"],s["fontFamily"])}" text-anchor="{dict(left="start",center="middle",right="end")[al]}">{q}</text>')
         if s.get('rotation') and len(o)>n0: o.insert(n0,f'<g transform="rotate({s["rotation"]} {x+w/2} {y+h/2})">'); o.append('</g>')
     elif c.get('edge'):

@@ -122,6 +122,9 @@ def _draw_note(ax, rows: Sequence[tuple[str, str]], width_in: float, fontsize: f
             linespacing=1.42, color="#222222", transform=ax.transAxes)
 
 
+VENUE = None   # set by apply_venue(); themes.apply_to_charts() then keeps the venue's font
+
+
 def apply_venue(name: str) -> dict:
     """Fit the chart text, font and widths to a venue in venues.json (nature, ieee, miccai, icdar, iccv, generic).
     Call after apply_paper_style().
@@ -133,7 +136,8 @@ def apply_venue(name: str) -> dict:
     The user's own choice of size or font still wins; say the cost once when it breaks the venue's rule.
     """
     import json
-    global WIDTH_COLUMN, WIDTH_TEXT
+    global WIDTH_COLUMN, WIDTH_TEXT, VENUE
+    VENUE = name
     v = json.loads((Path(__file__).parent / "venues.json").read_text())[name]
     lo, hi, t = v.get("min_pt") or 6, v.get("max_pt") or 99, v.get("target_pt") or 7
     small = max(lo, min(hi, t - 0.5)); big = max(lo, min(hi, t + 0.5))

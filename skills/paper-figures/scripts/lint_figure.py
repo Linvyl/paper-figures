@@ -6,7 +6,7 @@ Checks
      venue's minimum and maximum from venues.json (Nature 5-7 pt, IEEE about 9-10 pt; panel tags may reach the tag size)
   2. text wider or taller than the box that holds it
   3. two text labels on top of each other
-  4. a text label crossing the border of a framed shape
+  4. a text label crossing the border of a framed shape, sitting half on a filled shape (bar, swatch, image), or hidden under a later one
   5. an arrowhead that ends underneath a filled shape drawn later, or a line drawn through a text label
   6. anything outside the canvas
 Text widths are measured in each label's own font family (Arial/Helvetica or Times) when the font file is found, otherwise estimated, so treat "wider than its box" within a few percent as a prompt to look, not as proof.
@@ -158,6 +158,20 @@ def main():
                 inside = b[0] >= r[0] - 0.5 and b[1] >= r[1] - 0.5 and b[2] <= r[2] + 0.5 and b[3] <= r[3] + 0.5
                 contains = r[0] >= b[0] and r[1] >= b[1] and r[2] <= b[2] and r[3] <= b[3]
                 if not inside and not contains: add(f"[border] label '{t['text'][:40]}' crosses the edge of a framed shape at ({s['x']:.0f}, {s['y']:.0f})")
+    # 4b. plain label half on a filled shape without a frame (a bar, a swatch, an image), or under a shape drawn after it
+    for t in texts:
+        if not t["plain"] or t["rot"]: continue
+        b = t["box"]
+        for s in shapes:
+            if s["id"] == t["id"] or not s["filled"] or s["rot"]: continue
+            r = (s["x"], s["y"], s["x"] + s["w"], s["y"] + s["h"])
+            if not inter(b, r, 1.0): continue
+            inside = b[0] >= r[0] - 0.5 and b[1] >= r[1] - 0.5 and b[2] <= r[2] + 0.5 and b[3] <= r[3] + 0.5
+            if s["i"] > t["host"]["i"]:
+                add(f"[hidden] label '{t['text'][:40]}' lies under a filled shape drawn after it at ({s['x']:.0f}, {s['y']:.0f})")
+            elif not inside and not s["stroked"]:
+                ov = (min(b[2], r[2]) - max(b[0], r[0])) * (min(b[3], r[3]) - max(b[1], r[1]))
+                if ov > 0.08 * area(b): add(f"[edge] label '{t['text'][:40]}' sits half on a filled shape at ({s['x']:.0f}, {s['y']:.0f}): move it fully on or fully off")
     # 5. arrowhead under a later filled shape
     for e in edges:
         x, y = e["end"]

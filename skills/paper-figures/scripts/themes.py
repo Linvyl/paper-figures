@@ -148,6 +148,7 @@ def custom(base=None, **changes):
         d[k] = [c.lstrip("#").upper() for c in v] if k in ("fills", "categorical") else (v.lstrip("#").upper() if isinstance(v, str) and k not in ("font", "label", "description", "best_for") else v)
     for k in ("fills", "categorical"):        # a short palette is cycled so every role has a colour
         if d[k] and len(d[k]) < 4: d[k] = (list(d[k]) * 4)[:4]
+    d["explicit_font"] = "font" in changes   # the user's own font beats the venue's; a theme's default font does not
     d["label"] = changes.get("label", "Custom")
     d["description"] = changes.get("description", "Built from the user's own colours or reference figure.")
     d["best_for"] = changes.get("best_for", "This user's figures.")
@@ -169,10 +170,14 @@ def text_on(fill, th):
 
 
 def apply_to_charts(th):
-    """Give the Matplotlib charts the theme's categorical colours and font family (call after apply_paper_style)."""
+    """Give the Matplotlib charts the theme's categorical colours and font family (call after apply_paper_style).
+    After apply_venue() the venue's font is kept, unless the theme was built with an explicit font=... (the user's choice)."""
     import matplotlib as mpl
     import research_figures as rf
     rf.CATEGORY_COLORS = tuple("#" + c for c in th.categorical)
+    mpl.rcParams["axes.edgecolor"] = "#" + th.ink
+    if getattr(rf, "VENUE", None) and not getattr(th, "explicit_font", False):
+        return rf.CATEGORY_COLORS   # apply_venue() already set the venue's font; a theme's default font must not undo it
     serif = th.font.lower().startswith("times")
     mpl.rcParams["font.family"] = "serif" if serif else "sans-serif"
     if not serif:

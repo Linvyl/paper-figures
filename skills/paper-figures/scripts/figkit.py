@@ -18,6 +18,9 @@ _id = [0]
 def add(kind, **k):
     _id[0] += 1
     k.update(kind=kind, id=f"n{_id[0]}")
+    if kind in ("line", "curve"):   # add("line", pts=...) without the arrow() helper: same defaults as arrow()
+        for key, val in (("src", None), ("dst", None), ("color", "4D4D4D"), ("lw", 1.3), ("dash", False), ("head", True)):
+            k.setdefault(key, val)
     k.setdefault("name", k["id"]); k["font"] = FONT; scene.append(k); return k
 def box(x, y, w, h, t="", fill=None, line=None, lw=.9, r=0, size=15, color=INK, align="c",
         valign="m", dash=False, name=None, shape="rect", pad=0):
