@@ -7,6 +7,6 @@ __pycache__/
 .DS_Store
 # local working folders that are never published
 backups/
-figure_library/
-figure_library_charts/
+/figure_library/
+/figure_library_charts/
 figs_*/
