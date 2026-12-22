@@ -6,7 +6,7 @@ A Claude skill for making the figures of a research paper: method diagrams, the 
 
 Its style advice comes from a library of 1,773 published medical-AI figures from Nature-family and IEEE journals. Each figure was reviewed and labelled; 228 were kept as worth learning from. Since v1.1 it also has one library per conference: 6,219 figures from papers accepted at MICCAI, ICCV and ICDAR (1,756 kept), so a figure for one of these venues follows what that venue's own papers do well (section 1b).
 
-This guide covers what the skill is good and bad at (section 2), fifteen concrete use cases with what to give and what you get (section 3), installation in Claude (app, web and Claude Code), how a session runs, and how to refine a result. It replaces two earlier skills, `paper-figures-share` and `paper-method-figure`.
+This guide covers the venue libraries for MICCAI, ICCV and ICDAR (section 1b), what the skill is good and bad at (section 2), fifteen concrete use cases with what to give and what you get (section 3), installation in Claude (app, web and Claude Code), how a session runs, and how to refine a result. It replaces two earlier skills, `paper-figures-share` and `paper-method-figure`.
 
 **Who it is for**
 
@@ -151,9 +151,9 @@ Ask the skill for a figure for one of these venues and it uses that venue's own 
 | **It asks before it draws.** At most four questions in one message, then 3–5 options, then a plan you approve. Your taste wins over the skill's defaults | `SKILL.md` §1 and `references/intake-ask-first.md`; the final build (`build.py --final`) refuses to run while required answers are missing |
 | **Labels are traced, never invented.** Every symbol, name and number in the figure goes into a notation table with its source (paper section, code file and line) and a confidence level. Paper and code disagree → it stops and asks | `references/notation-and-sources.md`; every demo ships its `notation_table.md` |
 | **Files you can edit.** Diagrams are native shapes in `.pptx` and `.drawio`, plus a vector PDF and SVG. Charts are a Python script that reads your result files | Open `demo/infographic/build/figure.pptx`: every box and label can be moved or retyped |
-| **Venue rules as data.** Nature and IEEE widths, fonts and text sizes are in `venues.json`; the lint flags any label below or above the limit at print size | `skills/paper-figures/scripts/venues.json`, checked against the official guides on 17 December 2026 |
+| **Venue rules as data.** Nature, IEEE, MICCAI, ICCV and ICDAR widths, fonts and text sizes are in `venues.json`; the lint flags any label below or above the limit at print size, and a figure wider than the venue allows | `skills/paper-figures/scripts/venues.json`, checked against the official guides on 17 and 21 December 2026 |
 | **It reviews itself before you see anything.** Three rounds: correct, readable, what you asked. It also checks the greyscale version | `demo/*/build/review_log.md`: in the infographic, round 1 caught a wrong number and round 2 a text overflow |
-| **Defaults backed by counts, not taste.** Layouts, colours and chart features are ranked by how often they were kept among 1,773 published medical-AI figures | Section 1; `python scripts/style_library.py rates --type M --dim layout` |
+| **Defaults backed by counts, not taste.** Layouts, colours and chart features are ranked by how often they were kept among 1,773 published medical-AI figures, and for MICCAI, ICCV and ICDAR among 6,219 figures of each venue's own accepted papers, with sample sizes and 95% intervals | Sections 1 and 1b; `python scripts/style_library.py venue --venue iccv --category teaser` |
 | **Medical papers handled properly.** Participant flow with counts, patient-level split, external cohort, reference standard, reporting guidelines, de-identified images | `references/medical-figures.md`, `example_medical_flow.py` |
 | **Image licences are checked.** Real images only from you, an openly licensed source or the paper's dataset, each logged with its licence; otherwise a schematic | `references/image-sourcing.md`; every figure ships `image_sources.md` |
 
@@ -164,7 +164,7 @@ Ask the skill for a figure for one of these venues and it uses that venue's own 
 | **Each figure is a script with coordinates.** Layouts are not reusable templates yet | A new figure takes a few build-and-look cycles, not one click. Large changes ("swap the layout") mean a new script | Pick the layout in the options round, where it costs nothing; ask for one change at a time afterwards |
 | **It cannot see the library figures while drawing.** It learned labels, lessons and counts, not the pictures | Advice like "titled columns are kept 28% of the time" is sound, but it cannot copy the feel of a specific figure it once saw | Attach 1–3 figures you like; it reads their colours and style from your files |
 | **No illustrations.** It draws boxes, lines, text, charts and your images | No anatomy, organs, devices, icons, 3D renders or cartoon artwork | Supply the artwork as images (with licence), or draw it elsewhere and let the skill lay it out |
-| **The style evidence is narrow.** Medical AI only; labels by AI reviewers, not checked by a person; 81% of kept figures are Nature Portfolio; only 97 figures from IEEE Transactions | For computer vision, NLP or physics papers the rules still apply but are less tailored. Treat percentages as strong hints, not laws | Give your own references; they always win |
+| **The style evidence is narrow.** The journal library is medical AI only, 81% of its kept figures from Nature Portfolio. The venue libraries cover three conferences, from arXiv versions; some kinds of figure have fewer than 50 kept examples (MICCAI teasers, ICCV architecture, most ICDAR kinds). All labels are by AI reviewers, not checked by a person (agreement between two reviewers: κ about 0.6–0.7 on keep, 0.9 on kind) | For other fields and venues the rules still apply but are less tailored. Treat percentages as strong hints, not laws; where a kind has fewer than 20 kept figures the skill says so and uses pooled findings | Give your own reference figures: they always win over the library |
 | **The lint is a helper, not a judge.** Text widths are measured from font files when found, estimated otherwise; it does not see aesthetics | A clean lint does not mean a good figure; a density note does not always mean a bad one | Look at `figure_preview.png` and `figure_gray.png` yourself every time |
 | **The bundled examples use one fixed text size.** They are above Nature's 7 pt and below IEEE's 9 pt | Starting from an example, the sizes must be set for your venue | The skill does this when you name the venue; charts adapt automatically through `apply_venue` |
 | **Tooling on your machine (Claude Code).** Python packages, LibreOffice and Poppler are yours to install | Without LibreOffice: no diagram PDF or SVG. On a Mac you still get a PNG preview | Section 5 has the commands; the Claude app needs nothing |
@@ -308,8 +308,8 @@ Maturity in the table: **Demonstrated**: built end to end in this repository, fi
 
 ### 15. Another venue, a poster, slides or a thesis
 
-- **When:** the paper moves from a Nature-family journal to IEEE, or a figure goes on a poster or slide.
-- **Say:** "Rebuild this figure for IEEE TMI, 3.5 in" or "Poster version, 30 cm wide, smallest text 18 pt".
+- **When:** the paper moves from a Nature-family journal to IEEE, from a journal to MICCAI or ICCV, or a figure goes on a poster or slide.
+- **Say:** "Rebuild this figure for IEEE TMI, 3.5 in", "Make it fit MICCAI, 4.8 in, readable in greyscale" or "Poster version, 30 cm wide, smallest text 18 pt".
 - **What changes:** width and text sizes follow the new venue, and the lint checks them. Charts adapt automatically; diagram text sizes are set in the script, and the skill adjusts them.
 - **Watch out:** a Nature figure (5–7 pt) moved to IEEE (9–10 pt) has less room for text: expect shorter labels or fewer blocks, and the skill will say what it cut. For HTML or SVG diagrams for the web or documentation, the skill hands over to the diagram-design skill.
 
@@ -408,7 +408,7 @@ It holds one folder, `paper-figures/`, which contains:
 - `SKILL.md`: instructions, with a header giving the name and the description that tells Claude when to use the skill;
 - `references/`: detailed guides that Claude reads as needed;
 - `scripts/`: Python tools;
-- `assets/`: the theme gallery, a chart example sheet and the style library's labels.
+- `assets/`: the theme gallery, a chart example sheet and the style libraries' labels (journal library and venue libraries).
 
 The archive is about 1.7 MB.
 
@@ -463,7 +463,7 @@ Use only one of the three, or Claude will see two copies of the skill.
 | Any figure | One sentence on what the reader must take from it | It asks |
 | Content | The paper or a method description; the codebase (config, model definition, training script) when the paper leaves details open | It asks once for the code. Without a source, it marks that part as schematic and lists its assumptions |
 | Look | 1-3 figures you like, colours, dislikes, or a pick among style cards | Style cards from the library; never a silent default |
-| Destination | Venue and column width | It suggests Nature or IEEE; until then, legibility defaults |
+| Destination | Venue and column width | It offers MICCAI, ICCV, ICDAR, Nature, IEEE or other; until then, legibility defaults |
 | Charts | Result files: CSV, JSON or logs | It will not read numbers off a picture or type them from memory |
 | Qualitative figures | Image files at full resolution | |
 | Images in diagrams | Your own images, or permission to search for openly licensed ones | Schematic |
@@ -518,13 +518,13 @@ Example requests:
 
 Claude asks at most four questions in one message, with buttons where the app supports them:
 
-1. **What the figure is and the one thing a reader must take from it.**
+1. **What kind of figure, and the one thing a reader must take from it.** The kinds are offered as choices: method or architecture, teaser, motivation, qualitative, chart, dataset or study flow.
 2. **What content you can share**: paper, description, codebase. It asks for the code once and does not insist.
 3. **Your look**:
    - If you have references, it reads their colours and style and asks what you like in each.
-   - If not, it shows **4–6 style cards** for your kind of figure, taken from the style library. Each card gives the look, how often that look was kept in published figures, and example figures. Pick one, or mix: "colours of card 2, layout of card 4". It also asks what you dislike.
+   - If not, it shows **4–6 style cards** for your kind of figure, taken from the style library of your venue when there is one (MICCAI, ICCV, ICDAR), otherwise from the journal library. Each card gives the look, how often that look was kept in published figures, and example figures. Pick one, or mix: "colours of card 2, layout of card 4". It also asks what you dislike.
 4. **Venue and images**:
-   - Journal and column width. If you have not chosen, it suggests Nature or IEEE.
+   - Venue and column width, as choices: MICCAI, ICCV, ICDAR, Nature, IEEE or other. For another venue it uses the closest family's rules and says so.
    - Whether the figure needs real images: your own, open-licensed images it searches for, a schematic, or placeholders you confirm later. With no answer, it draws a schematic.
 
 Font, text size, panel labels and width follow the venue, so it does not ask them one by one. It states them in the plan, and you can change any of them.
@@ -611,7 +611,7 @@ Open `figure.pptx` or `figure.drawio`, edit and export. If you want the change k
 
 ---
 
-## 9. What the style library contributes, and what it does not
+## 9. What the style libraries contribute, and what they do not
 
 **What was collected:**
 
@@ -670,7 +670,11 @@ python style_library.py cards --type M --tier nature-flagship      # style cards
 python style_library.py rates --type M --dim layout                # keep rate of every layout of method figures
 python style_library.py charts                                     # chart features: kept vs dropped
 python style_library.py show F0010 C0439 --images DIR               # one figure and its credit line; DIR = a local copy of the library images
+python style_library.py venue --venue miccai --category method      # one venue: rules, keep rates, measured text size, style cards, best examples
+python style_library.py venue --venue all --category chart          # the three conferences pooled, for a venue without its own library
 ```
+
+**The venue libraries (MICCAI, ICCV, ICDAR)** work the same way, with the changes listed in section 1b: every rate has its sample size and a 95% interval, a second reviewer measured agreement, polish and teaching value are judged separately, and printed text size is measured from the PDFs instead of guessed. They live in `assets/library/venue_figures.csv` (kept figures, with lessons and arXiv links), `assets/library/venue_stats.json` and `references/venue-findings.md`.
 
 ---
 
@@ -767,6 +771,7 @@ Say that the paper is clinical, and name the journal and the reporting guideline
 - Medical journal palettes use colour values from the ggsci R package: https://github.com/nanxstats/ggsci
 - One categorical palette is from ColorBrewer: https://colorbrewer2.org
 - The style library describes CC BY figures from open-access articles. Every article is named and linked in `assets/library/kept_figures.csv`, and no image is included in the skill.
+- The venue libraries describe figures of papers accepted at MICCAI, ICCV and ICDAR, read from the authors' arXiv versions. Every paper is linked on arXiv in `assets/library/venue_figures.csv`; no image and no caption is included.
 
 Full notices are in `THIRD_PARTY.md` inside the skill.
 
