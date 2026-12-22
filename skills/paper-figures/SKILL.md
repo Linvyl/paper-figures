@@ -62,7 +62,7 @@ Tooling: `references/part-a-diagrams.md` for diagrams, `references/part-b-charts
 
 **Images.** Any real image needs a choice from the user and a licence check: `references/image-sourcing.md`. With no choice, draw a schematic.
 
-**Style library.** When the user has no reference, or when choosing layouts and colours, use what 1,773 published medical-AI figures show: `references/figure-library-findings.md`, queried with `scripts/style_library.py` (cards, keep rates, chart features, examples with credit lines). For MICCAI, ICCV and ICDAR use the venue libraries instead (`references/venue-findings.md`, `python scripts/style_library.py venue --venue iccv --category qualitative`): figures from each venue's own papers, labelled by kind, with keep rates and the text sizes those papers print; `--venue all` pools them for any other venue.
+**Style library.** When the user has no reference, or when choosing layouts and colours, use what 1,773 published medical-AI figures show: `references/figure-library-findings.md`, queried with `scripts/style_library.py` (cards, keep rates, chart features, examples with credit lines). For MICCAI, ICCV and ICDAR use the venue libraries instead (`references/venue-findings.md`, `python scripts/style_library.py venue --venue iccv --category qualitative`): figures from each venue's own papers, labelled by kind, with keep rates and the text sizes those papers print; `--venue all` pools them for any other venue. For colour, offer reference palettes too: `python scripts/palettes.py sheet OUT.png --mood pastel` shows popular Color Hunt palettes that pass figure checks (distinct for colour-blind readers, a dark and a light end, no neon), and `palettes.py theme CODE --json t.json` turns the one the user picks into theme roles for `themes.custom(...)`.
 
 ## 4. Build, check, deliver
 
@@ -97,7 +97,7 @@ Rules that always hold:
 
 - Gate: `references/intake-ask-first.md`, `scripts/style_profile.py`, `scripts/palette_from_image.py`, `scripts/theme_gallery.py`, `references/themes.md`, `assets/theme_gallery.png`
 - Venue, images, review: `references/venue-specs.md` and `scripts/venues.json`; `references/image-sourcing.md`; `references/self-review.md`
-- Style library: `references/figure-library-findings.md`, `references/figure-taxonomy.md`, `scripts/style_library.py`, `assets/library/kept_figures.csv`, `assets/library/stats.json`; venue libraries `references/venue-findings.md`, `assets/library/venue_figures.csv`, `assets/library/venue_stats.json`
+- Style library: `references/figure-library-findings.md`, `references/figure-taxonomy.md`, `scripts/style_library.py`, `assets/library/kept_figures.csv`, `assets/library/stats.json`; venue libraries `references/venue-findings.md`, `assets/library/venue_figures.csv`, `assets/library/venue_stats.json`; reference palettes `scripts/palettes.py`, `assets/library/palettes.json`
 - Branches: `references/branch-method.md`, `branch-intro-teaser.md`, `branch-motivation.md`, `branch-qualitative.md`, `branch-charts.md`
 - Discipline and facts: `references/diagram-discipline.md`, `notation-and-sources.md`, `method-design-rules.md`, `method-consistency-checklist.md`, `chart-patterns.md`, `chart-design-system.md`, `chart-quality-checks.md`, `minimal-fix.md`
 - Medical: `references/medical-figures.md`, `clinical-ai-figure-patterns.md`, `scripts/figure_survey.py`

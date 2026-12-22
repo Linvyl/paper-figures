@@ -47,6 +47,10 @@ jobs:
         working-directory: skills/paper-figures/scripts
         run: python style_library.py cards > /dev/null
 
+      - name: Reference palettes load and map onto theme roles
+        working-directory: skills/paper-figures/scripts
+        run: python palettes.py list --n 3 && python palettes.py theme 1b262c0f4c753282b8bbe1fa > /dev/null
+
       # The examples are starting points with one fixed text size, so they are linted without a venue
       # (overflow, overlaps, arrows); the demos are tuned to Nature and must lint clean at its limits.
       - name: Build every diagram example and require a clean lint

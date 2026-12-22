@@ -60,6 +60,20 @@ The same session as the figure above, on the real paper. We played the authors, 
 
 Ask for a MICCAI method figure and the skill answers from MICCAI's own papers: which styles were kept, how large the printed text really is, and the best examples, with links to arXiv. For example, rounded cards with soft fills are kept most often for architecture figures, and charts are the weakest kind everywhere: only one in six to one in ten is kept. The full findings, the method and the agreement between reviewers are in the [guide, section 1](docs/GUIDE.md#1-what-the-skill-learned-a-short-report).
 
+## Colour templates from 923 curated palettes
+
+With no reference figure, the skill shows palettes to pick from: 923 popular [Color Hunt](https://colorhunt.co) palettes (of 2,356 collected) that pass figure checks: distinct for colour-blind readers, a dark and a light end, no neon. Then it draws the same draft in three or four of them, so you choose on your own figure, not on swatches.
+
+**One figure, many colour templates:** the CF-Seg figure in the authors' colours and in the top palette of each mood.
+
+![One figure, many colour templates](demo/palettes/sheets/one_figure_many_palettes.png)
+
+**One colour template, many layouts:** the same content and palette in four layouts.
+
+![One colour template, many layouts](demo/palettes/sheets/one_palette_many_layouts.png)
+
+<sub>All 12 variants lint clean at MICCAI size. Palettes: Color Hunt by Gal Shir and its users (hex codes and links only; not affiliated). The palette library sheet, the filter rules and the rebuild commands are in [demo/palettes/](demo/palettes/README.md).</sub>
+
 ## Install
 
 - **Claude app or claude.ai:** download `paper-figures.skill` from the [latest release](https://github.com/Linvyl/paper-figures/releases/latest). Upload it under **Settings → Capabilities → Skills**, with code execution turned on.
@@ -91,7 +105,7 @@ The skill asks what kind of figure and which venue, shows options, states its pl
 
 | | |
 | --- | --- |
-| [demo/](demo/) | The walkthrough above, plus an infographic and a method figure made with the skill about itself |
+| [demo/](demo/) | The walkthrough above, the colour-template demos ([demo/palettes/](demo/palettes/README.md)), plus an infographic and a method figure made with the skill about itself |
 | [docs/GUIDE.md](docs/GUIDE.md) | The full guide: library report, strengths and weaknesses with evidence, 15 use cases, input and output, refining, venues, themes, medical papers, troubleshooting |
 | [skills/paper-figures/](skills/paper-figures/) | The skill: `SKILL.md`, `references/`, `scripts/`, `assets/` |
 | [data/](data/README.md) | Review labels of all 7,992 figures, without images or captions |

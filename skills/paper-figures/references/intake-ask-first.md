@@ -69,7 +69,7 @@ Save everything: `python scripts/style_profile.py save figure_profile.json venue
 
 ## Turning the answers into a theme
 
-1. From a reference image: `python scripts/palette_from_image.py reference.png --out my_theme.json`. From typed colours or a style card: `themes.custom(...)`.
+1. From a reference image: `python scripts/palette_from_image.py reference.png --out my_theme.json`. From typed colours or a style card: `themes.custom(...)`. With no reference, show palettes to pick from: `python scripts/palettes.py sheet palettes.png --mood muted` (moods: pastel, muted, cool, warm, earth, dark, vivid; add `--grey-safe` for venues printed in black and white), then `python scripts/palettes.py theme CODE --json my_theme.json`. A strong way to show colour options is the same draft in three or four palettes side by side.
 2. Set what a palette cannot carry: `lw_block`, `lw_frame`, `radius`, `dash_frames`, `font`, and how many fills are used at full saturation.
 3. Preview: `python scripts/build.py scripts/theme_gallery.py OUT_DIR my_theme.json`. Show it. Change it until the user says it is right.
 

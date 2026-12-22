@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0 (2026-12-22)
+
+- **Reference palettes:** 923 Color Hunt palettes (of 2,356 collected) that pass figure checks: CIEDE2000 distance for normal and colour-blind vision (protan and deutan), a dark and a light end, no neon; pastels kept as fill-only sets. Grouped into seven moods. `assets/library/palettes.json`, `scripts/palettes.py` (`list`, `sheet`, `theme`, `build`); `palettes.py theme CODE` maps a palette onto the theme roles of `themes.custom(...)`.
+- **Intake:** with no reference, offer palette sheets by mood and show the same draft in three or four palettes.
+- **Demos:** one figure in eight colour templates, and one palette in four layouts (`demo/palettes/`); all 12 variants lint clean at MICCAI size.
+- **Collector kit:** `collect_colorhunt.py`.
+
 ## v1.1.0 (2026-12-21)
 
 - **Three venue branches: MICCAI, ICCV, ICDAR.** Rules in `venues.json` and `venue-specs.md` (Springer LNCS for MICCAI and ICDAR, CVF for ICCV), with sources and the date checked.

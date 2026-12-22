@@ -32,6 +32,10 @@ This product includes color specifications and designs developed by Cynthia Brew
 
 `kept_figures.csv` and `stats.json` hold labels and counts that describe 1,773 figures from open-access articles published under the Creative Commons Attribution licence (CC BY) in Nature-family and IEEE journals, found through Europe PMC and taken from the PMC open-access dataset. Each row names the article, journal, year and link, so every figure it describes is attributed. No figure image is included in this skill; the labels, lessons and colour values are this skill's own observations. When a figure is shown to a user, `style_library.py show` prints the credit line to go with it.
 
+## Reference palettes (assets/library/palettes.json)
+
+The four-colour palettes come from Color Hunt (https://colorhunt.co), a collection of palettes hand-picked by Gal Shir and liked by its users. Only the hex codes, the like count and the link to each palette's page are stored, and only palettes that pass this skill's figure checks are kept. A combination of colour codes is not a creative work, but the selection is Color Hunt's: credit it when you use one ("palette from Color Hunt, colorhunt.co/palette/…"). This project is not affiliated with Color Hunt.
+
 ## Trademarks
 
 Nature, Nature Medicine, Nature Biomedical Engineering, Scientific Reports and npj are trademarks of Springer Nature. IEEE is a trademark of the Institute of Electrical and Electronics Engineers. NEJM, The Lancet and JAMA are trademarks of their owners. Claude is a trademark of Anthropic. These names are used only to say which venue's published rules or figures a setting refers to. This project is not affiliated with, endorsed or sponsored by any of them.

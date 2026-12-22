@@ -1,6 +1,6 @@
 {
   "name": "paper-figures",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Publication-quality figures for research papers: method diagrams, teasers, motivation and qualitative figures, and data charts, following Nature, IEEE, MICCAI, ICCV and ICDAR rules, with style libraries learned from published figures. Asks for your taste first; editable .pptx and .drawio output.",
   "author": {
     "name": "Linvyl"

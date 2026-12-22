@@ -44,3 +44,12 @@ The review is two-stage: an automatic triage (blank or tiny crops) and then a re
 reported with its n and a 95% Wilson interval, and the skill states a choice as a rule only when n ≥ 20.
 `REPORT.md` and the skill's `references/venue-findings.md` are generated from `venue_stats.json`; edit the code or the
 notes file (`venue_library/FINDINGS_NOTES.md`), not the output.
+
+## Reference palettes from Color Hunt
+
+```bash
+python collect_colorhunt.py palette_library/colorhunt_raw.json              # popular palettes plus 16 tags, 3 s apart
+python ../skills/paper-figures/scripts/palettes.py build palette_library/colorhunt_raw.json   # filter, score, write palettes.json
+```
+
+Only hex codes, like counts, tags and links are kept. robots.txt allows the feed; credit Color Hunt (colorhunt.co, Gal Shir) wherever the palettes are shown.

@@ -1,0 +1,351 @@
+{
+ "palettes": [
+  {
+   "code": "authors",
+   "colors": [
+    "3E8E41",
+    "D8B24E",
+    "6E9FCF",
+    "D8EAD2"
+   ],
+   "label": "The authors' Fig. 2",
+   "mood": "reference",
+   "url": "https://arxiv.org/abs/2506.16213",
+   "likes": null
+  },
+  {
+   "code": "fdf4f5e8a0bfba90c6c0dbea",
+   "colors": [
+    "FDF4F5",
+    "E8A0BF",
+    "BA90C6",
+    "C0DBEA"
+   ],
+   "label": "Color Hunt \u00b7 pastel",
+   "mood": "pastel",
+   "url": "https://colorhunt.co/palette/fdf4f5e8a0bfba90c6c0dbea",
+   "likes": 16017
+  },
+  {
+   "code": "15133c73777bec994bf1eee9",
+   "colors": [
+    "15133C",
+    "73777B",
+    "EC994B",
+    "F1EEE9"
+   ],
+   "label": "Color Hunt \u00b7 muted",
+   "mood": "muted",
+   "url": "https://colorhunt.co/palette/15133c73777bec994bf1eee9",
+   "likes": 6757
+  },
+  {
+   "code": "1b262c0f4c753282b8bbe1fa",
+   "colors": [
+    "1B262C",
+    "0F4C75",
+    "3282B8",
+    "BBE1FA"
+   ],
+   "label": "Color Hunt \u00b7 cool",
+   "mood": "cool",
+   "url": "https://colorhunt.co/palette/1b262c0f4c753282b8bbe1fa",
+   "likes": 36746
+  },
+  {
+   "code": "eee2deea906cb313122b2a4c",
+   "colors": [
+    "EEE2DE",
+    "EA906C",
+    "B31312",
+    "2B2A4C"
+   ],
+   "label": "Color Hunt \u00b7 warm",
+   "mood": "warm",
+   "url": "https://colorhunt.co/palette/eee2deea906cb313122b2a4c",
+   "likes": 9031
+  },
+  {
+   "code": "f0e3caff8303a357091b1a17",
+   "colors": [
+    "F0E3CA",
+    "FF8303",
+    "A35709",
+    "1B1A17"
+   ],
+   "label": "Color Hunt \u00b7 earth",
+   "mood": "earth",
+   "url": "https://colorhunt.co/palette/f0e3caff8303a357091b1a17",
+   "likes": 10305
+  },
+  {
+   "code": "0d1282eeededf0de36d71313",
+   "colors": [
+    "0D1282",
+    "EEEDED",
+    "F0DE36",
+    "D71313"
+   ],
+   "label": "Color Hunt \u00b7 vivid",
+   "mood": "vivid",
+   "url": "https://colorhunt.co/palette/0d1282eeededf0de36d71313",
+   "likes": 8027
+  },
+  {
+   "code": "0000006a097dc060a1f1d4d4",
+   "colors": [
+    "000000",
+    "6A097D",
+    "C060A1",
+    "F1D4D4"
+   ],
+   "label": "Color Hunt \u00b7 dark",
+   "mood": "dark",
+   "url": "https://colorhunt.co/palette/0000006a097dc060a1f1d4d4",
+   "likes": 7801
+  }
+ ],
+ "one_palette": {
+  "code": "1b262c0f4c753282b8bbe1fa",
+  "colors": [
+   "1B262C",
+   "0F4C75",
+   "3282B8",
+   "BBE1FA"
+  ],
+  "label": "Color Hunt \u00b7 cool",
+  "mood": "cool",
+  "url": "https://colorhunt.co/palette/1b262c0f4c753282b8bbe1fa",
+  "likes": 36746
+ },
+ "results": [
+  {
+   "name": "A_authors",
+   "layout": "A",
+   "lint": "lint: 24 labels, 38 shapes, 4 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "authors",
+    "colors": [
+     "3E8E41",
+     "D8B24E",
+     "6E9FCF",
+     "D8EAD2"
+    ],
+    "label": "The authors' Fig. 2",
+    "mood": "reference",
+    "url": "https://arxiv.org/abs/2506.16213",
+    "likes": null
+   }
+  },
+  {
+   "name": "A_fdf4f5e8",
+   "layout": "A",
+   "lint": "lint: 24 labels, 38 shapes, 4 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "fdf4f5e8a0bfba90c6c0dbea",
+    "colors": [
+     "FDF4F5",
+     "E8A0BF",
+     "BA90C6",
+     "C0DBEA"
+    ],
+    "label": "Color Hunt \u00b7 pastel",
+    "mood": "pastel",
+    "url": "https://colorhunt.co/palette/fdf4f5e8a0bfba90c6c0dbea",
+    "likes": 16017
+   }
+  },
+  {
+   "name": "A_15133c73",
+   "layout": "A",
+   "lint": "lint: 24 labels, 38 shapes, 4 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "15133c73777bec994bf1eee9",
+    "colors": [
+     "15133C",
+     "73777B",
+     "EC994B",
+     "F1EEE9"
+    ],
+    "label": "Color Hunt \u00b7 muted",
+    "mood": "muted",
+    "url": "https://colorhunt.co/palette/15133c73777bec994bf1eee9",
+    "likes": 6757
+   }
+  },
+  {
+   "name": "A_1b262c0f",
+   "layout": "A",
+   "lint": "lint: 24 labels, 38 shapes, 4 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "1b262c0f4c753282b8bbe1fa",
+    "colors": [
+     "1B262C",
+     "0F4C75",
+     "3282B8",
+     "BBE1FA"
+    ],
+    "label": "Color Hunt \u00b7 cool",
+    "mood": "cool",
+    "url": "https://colorhunt.co/palette/1b262c0f4c753282b8bbe1fa",
+    "likes": 36746
+   }
+  },
+  {
+   "name": "A_eee2deea",
+   "layout": "A",
+   "lint": "lint: 24 labels, 38 shapes, 4 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "eee2deea906cb313122b2a4c",
+    "colors": [
+     "EEE2DE",
+     "EA906C",
+     "B31312",
+     "2B2A4C"
+    ],
+    "label": "Color Hunt \u00b7 warm",
+    "mood": "warm",
+    "url": "https://colorhunt.co/palette/eee2deea906cb313122b2a4c",
+    "likes": 9031
+   }
+  },
+  {
+   "name": "A_f0e3caff",
+   "layout": "A",
+   "lint": "lint: 24 labels, 38 shapes, 4 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "f0e3caff8303a357091b1a17",
+    "colors": [
+     "F0E3CA",
+     "FF8303",
+     "A35709",
+     "1B1A17"
+    ],
+    "label": "Color Hunt \u00b7 earth",
+    "mood": "earth",
+    "url": "https://colorhunt.co/palette/f0e3caff8303a357091b1a17",
+    "likes": 10305
+   }
+  },
+  {
+   "name": "A_0d1282ee",
+   "layout": "A",
+   "lint": "lint: 24 labels, 38 shapes, 4 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "0d1282eeededf0de36d71313",
+    "colors": [
+     "0D1282",
+     "EEEDED",
+     "F0DE36",
+     "D71313"
+    ],
+    "label": "Color Hunt \u00b7 vivid",
+    "mood": "vivid",
+    "url": "https://colorhunt.co/palette/0d1282eeededf0de36d71313",
+    "likes": 8027
+   }
+  },
+  {
+   "name": "A_0000006a",
+   "layout": "A",
+   "lint": "lint: 24 labels, 38 shapes, 4 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "0000006a097dc060a1f1d4d4",
+    "colors": [
+     "000000",
+     "6A097D",
+     "C060A1",
+     "F1D4D4"
+    ],
+    "label": "Color Hunt \u00b7 dark",
+    "mood": "dark",
+    "url": "https://colorhunt.co/palette/0000006a097dc060a1f1d4d4",
+    "likes": 7801
+   }
+  },
+  {
+   "name": "A_one",
+   "layout": "A",
+   "lint": "lint: 24 labels, 38 shapes, 4 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "1b262c0f4c753282b8bbe1fa",
+    "colors": [
+     "1B262C",
+     "0F4C75",
+     "3282B8",
+     "BBE1FA"
+    ],
+    "label": "Color Hunt \u00b7 cool",
+    "mood": "cool",
+    "url": "https://colorhunt.co/palette/1b262c0f4c753282b8bbe1fa",
+    "likes": 36746
+   }
+  },
+  {
+   "name": "B_one",
+   "layout": "B",
+   "lint": "lint: 14 labels, 26 shapes, 6 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "1b262c0f4c753282b8bbe1fa",
+    "colors": [
+     "1B262C",
+     "0F4C75",
+     "3282B8",
+     "BBE1FA"
+    ],
+    "label": "Color Hunt \u00b7 cool",
+    "mood": "cool",
+    "url": "https://colorhunt.co/palette/1b262c0f4c753282b8bbe1fa",
+    "likes": 36746
+   }
+  },
+  {
+   "name": "C_one",
+   "layout": "C",
+   "lint": "lint: 22 labels, 35 shapes, 6 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "1b262c0f4c753282b8bbe1fa",
+    "colors": [
+     "1B262C",
+     "0F4C75",
+     "3282B8",
+     "BBE1FA"
+    ],
+    "label": "Color Hunt \u00b7 cool",
+    "mood": "cool",
+    "url": "https://colorhunt.co/palette/1b262c0f4c753282b8bbe1fa",
+    "likes": 36746
+   }
+  },
+  {
+   "name": "D_one",
+   "layout": "D",
+   "lint": "lint: 20 labels, 33 shapes, 6 arrows checked; 0 finding(s)",
+   "findings": 0,
+   "palette": {
+    "code": "1b262c0f4c753282b8bbe1fa",
+    "colors": [
+     "1B262C",
+     "0F4C75",
+     "3282B8",
+     "BBE1FA"
+    ],
+    "label": "Color Hunt \u00b7 cool",
+    "mood": "cool",
+    "url": "https://colorhunt.co/palette/1b262c0f4c753282b8bbe1fa",
+    "likes": 36746
+   }
+  }
+ ]
+}
